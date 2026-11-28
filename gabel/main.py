@@ -250,7 +250,7 @@ class Lang:
         # language
         self.l: str = l
         # implicit script used
-        self.i: bool = True
+        self.i: bool = i
         # script
         self.s: str | None = s
         # territory
