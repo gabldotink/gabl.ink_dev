@@ -118,16 +118,16 @@
   "419": {
     "name": {
       "es": {
-        "t": "América Latina"
+        "t": "América Latina y el Caribe"
       },
       "en": {
-        "A": "Latin America"
+        "A": "Latin America and the Caribbean"
       },
       "fr": {
-        "t": "Amérique latine"
+        "t": "Amérique latine et Caraïbes"
       },
       "eo": {
-        "A": "Latinameriko"
+        "A": "Latinameriko kaj la Karibio"
       }
     }
   },
@@ -234,6 +234,32 @@
       },
       "ja-Latn-hepburn": {
         "A": "Burajiru"
+      }
+    }
+  },
+  "001": {
+    "name": {
+      "en": {
+        "A": "world"
+      },
+      "fr": {
+        "A": "monde"
+      },
+      "es": {
+        "A": "mundo"
+      }
+    }
+  },
+  "au": {
+    "name": {
+      "en": {
+        "A": "Australia"
+      },
+      "fr": {
+        "A": "Australie"
+      }
+      "eo": {
+        "t": "Aŭstralio"
       }
     }
   }
