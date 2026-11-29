@@ -249,3 +249,23 @@ For items with type `character`, `.name.format` is special. It overrides how the
 | `label` and `nick`             | `%label`              |                                     |
 | `nick`                         | `%nick`               |                                     |
 | `given` and `nick`             | `%given (%nick)`      |                                     |
+
+## ID requirements, RFC-style
+
+### List
+
+1. IDs SHOULD contain only the characters `A`–`Z`, `a`–`z`, `0`–`9`, `-`, and `_`.
+2. IDs MUST NOT contain the characters `/` or `\`.
+3. IDs SHOULD NOT start with a period (`.`).
+4. IDs SHOULD NOT end with a period (`.`).
+5. IDs MUST NOT be `.` or `..`.
+
+### Rationale
+
+_This section is informative._
+
+1. These are the characters in the POSIX Portable Filename Character Set. This ensures that all filesystems can store the filenames. However, almost all realistic uses support most Unicode characters.
+2. These are path separators on Unix and Unix-like systems and Windows, respectively, causing technical issues when resolving paths.
+3. This hides files on Unix and Unix-like systems, which is likely not wanted.
+4. This can cause various technical issues on Windows systems.
+5. These stand for the current and parent directories, respectively, on all major systems.
