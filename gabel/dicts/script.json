@@ -1,5 +1,5 @@
 {
-  "latn": {
+  "Latn": {
     "dir": "ltr",
     "name": {
       "en": {
@@ -32,7 +32,7 @@
       }
     ]
   },
-  "cryl": {
+  "Cryl": {
     "dir": "ltr",
     "name": {
       "ru": {
@@ -49,7 +49,7 @@
       }
     }
   },
-  "jpan": {
+  "Jpan": {
     "dir": "ltr",
     "name": {
       "ja": {
@@ -75,7 +75,7 @@
       }
     }
   },
-  "hira": {
+  "Hira": {
     "dir": "ltr",
     "name": {
       "ja": {
@@ -101,7 +101,7 @@
       }
     }
   },
-  "kana": {
+  "Kana": {
     "dir": "ltr",
     "name": {
       "ja": {
@@ -130,7 +130,7 @@
       }
     }
   },
-  "kore": {
+  "Kore": {
     "dir": "ltr",
     "name": {
       "ko": {
@@ -148,7 +148,7 @@
       }
     }
   },
-  "hang": {
+  "Hang": {
     "dir": "ltr",
     "name": {
       "ko": {
@@ -170,7 +170,7 @@
       }
     }
   },
-  "hant": {
+  "Hant": {
     "dir": "ltr",
     "name": {
       "en": {
@@ -194,7 +194,7 @@
       }
     ]
   },
-  "hans": {
+  "Hans": {
     "dir": "ltr",
     "name": {
       "en": {
@@ -218,7 +218,7 @@
       }
     ]
   },
-  "hani": {
+  "Hani": {
     "dir": "ltr",
     "name": {
       "en": {
@@ -279,7 +279,7 @@
       }
     ]
   },
-  "hrkt": {
+  "Hrkt": {
     "dir": "ltr",
     "name": {
       "ja": {

@@ -319,8 +319,8 @@ class Lang:
 
 
     def dir(tag: "Lang") -> Literal["ltr", "rtl", "auto"]:
-        if ddict["script"].get(tag.s.lower(), {}).get("dir"):
-            return ddict["script"][tag.s.lower()]["dir"]
+        if ddict["script"].get(tag.s, {}).get("dir"):
+            return ddict["script"][tag.s]["dir"]
         else:
             return "auto"
 
@@ -357,7 +357,7 @@ class Lang:
         else:
             flang = Lang.get(flang)
         if flang.l in ("en", "fr"):
-            return f"{to_sentence_case(get_l(ddict["lang"][to_say.l]["name"], fform, flang), flang)} ({get_l(ddict["region"][f"{to_say.t}".lower()]["name"], fform, flang)})"
+            return f"{to_sentence_case(get_l(ddict["lang"][to_say.l]["name"], fform, flang), flang)} ({get_l(ddict["region"][f"{to_say.t}"]["name"], fform, flang)})"
 
 
 def amp(fform: Literal["H", "X"] | None = None) -> str:
