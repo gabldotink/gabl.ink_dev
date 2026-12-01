@@ -1077,23 +1077,36 @@ if __name__ == "__main__":
 
                         f"<link rel{attr("stylesheet")} href{attr(f"{styles}/mul.css")} hreflang{attr("zxx")}{close()}"
                         f"<link rel{attr("stylesheet")} href{attr(f"{styles}/{lang.l}.css")} hreflang{attr("zxx")}{close()}"
-                        f"<link rel{attr("stylesheet")} href{attr(f"{styles}/comic_page.css")} hreflang{attr("zxx")}{close()}"
+                        f"{
+                        f"<link rel{attr("stylesheet")} href{attr(f"{styles}/{data[i]["type"]}.css")} hreflang{attr("zxx")}{close()}"
+                            if Path(GABEL/"styles"/f"{data[i]["type"]}.css").is_file()
+                        else
+                            ""
+                        }"
 
                         f"<link rel{attr("external license")} href{attr(get_l(ddict["license"][data[i]["copyright"]["license"][0]]["url"], "i"))}{close()}"
+                    )
 
                         # TODO: Prefetches (starting at sh:420)
 
-                        f"<meta property{attr("og:type")} content{attr("article")}{close()}"
-                        f"<meta property{attr("og:title")} content{attr(get_l(data[i]["title"], "t"))}{close()}"
-                        f"<meta property{attr("og:description")} content{attr(get_l(data[i]["description"], "t"))}{close()}"
-                        f"<meta property{attr("og:site_name")} content{attr("gabl.ink")}{close()}"
-                        f"<meta property{attr("og:url")} content{attr(f"{canonical}")}{close()}"
-                        f"<meta property{attr("og:image")} content{attr(f"{canonical}image.png")}{close()}"
-                        # TODO: video_exists (sh:322–332, sh:454)
-                        f"<meta property{attr("og:locale")} content{attr(f"{lang.l}_{lang.t}")}{close()}"
+                    for o, c, f in (
+                        ("description", get_l(data[i]["description"], "t"), None),
+                        ("image", f"{canonical}image.png", Path(INDEX)/data[i]["id"]/f"{lang}".lower()/"image.png"),
+                        ("locale", f"{lang.l}_{lang.t}", None),
+                        ("site_name", "gabl.ink", None),
+                        ("title", get_l(data[i]["title"], "t"), None),
+                        ("type", "article", None),
+                        ("url", canonical, None),
+                        ("video", f"{canonical}video.webm", Path(INDEX)/data[i]["id"]/f"{lang}".lower()/"video.webm")
+                    ):
+                        if f:
+                            if not f.is_file():
+                                continue
+                        F.append(f"<meta property{attr(f"og:{o}")} content{attr(c)}{close()}")
 
+                    F.append(
                         f"<script type{attr("application/ld+json")}>"
-                        f"{text_to_html(Path(INDEX/i/f"{lang}".lower()/"index.jsonld").read_text(encoding="utf-8", newline="").removesuffix("\n"))}"
+                        f"{text_to_html(Path(INDEX/i/f"{lang}".lower()/"index.jsonld").read_text(encoding="utf-8").removesuffix("\n"))}"
                         "</script>"
 
                         f"{"</head><body>" if form == "X" else ""}"
