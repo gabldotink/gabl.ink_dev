@@ -1228,7 +1228,7 @@ if __name__ == "__main__":
                                         f"<cite class{attr("i")}>{get_l(data[f"{data[i]["location"]["series"]}/{list_page}"]["title"])}</cite>"
                                         "</a>"
                                     )
-                        F.append("</li>")
+                        F.append(close("li"))
 
                     F.append(
                         "</ol></details></nav>"
