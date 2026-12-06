@@ -405,9 +405,10 @@ def attr(string: str, fform: Literal["H", "X"] | None = None) -> str:
 
     quoted: bool
 
-    if fform == "X":
-        quoted = True
-    elif any(c in string for c in " \"'=<>`\n\r\t\v\f"):
+    if (
+        fform == "X"
+        or any(c in string for c in " \"'=<>`\n\r\t\v\f")
+    ):
         quoted = True
     else:
         quoted = False
@@ -435,7 +436,7 @@ def attr(string: str, fform: Literal["H", "X"] | None = None) -> str:
     if quoted:
         if quote_char == '"':
             string = string.replace('"', "&#34;")  # &quot;
-        elif quote_char == "'":
+        else:
             string = string.replace("'", "&#39;")  # &apos;
         return f"={quote_char}{string}{quote_char}"
     else:
