@@ -191,7 +191,7 @@
         {
           "p": {
             "en": {
-              "Hf": "First, you can follow my <cite>Twitter</cite>, <a rel=\"external me\" href{attr('https://x.com/i/user/1352061598836264960')} type{attr('text/html')}>@gabldotink</a>. I don’t tweet too often, so it shouldn’t flood your timeline, and I’ll keep the latest comic pinned to my profile so you can easily get to the most recent one."
+              "Hf": "First, you can follow my <cite>Twitter</cite>, <a href{attr('https://x.com/i/user/1352061598836264960')} rel=\"external me\" type{attr('text/html')}>@gabldotink</a>. I don’t tweet too often, so it shouldn’t flood your timeline, and I’ll keep the latest comic pinned to my profile so you can easily get to the most recent one."
             }
           }
         },

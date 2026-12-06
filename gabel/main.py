@@ -168,7 +168,7 @@ class Date:
             if ad:
                 r.append(f"{d.y}\xa0d.\xa0C.")
             r.append(f"{d.y}")
-        elif flang.l in ("ja", "ko", "zh"):
+        elif flang.l in {"ja", "ko", "zh"}:
             r.append(
                 f"{d.y}{get_l(ddict["string"]["say_date_cjk_year"])}"
                 f"{d.m}{get_l(ddict["string"]["say_date_cjk_month"])}"
@@ -355,7 +355,7 @@ class Lang:
             flang = lang
         else:
             flang = Lang.get(flang)
-        if flang.l in ("en", "fr"):
+        if flang.l in {"en", "fr"}:
             return f"{to_sentence_case(get_l(ddict["lang"][to_say.l]["name"], fform, flang), flang)} ({get_l(ddict["region"][f"{to_say.t}"]["name"], fform, flang)})"
 
 
@@ -407,7 +407,9 @@ def attr(string: str, fform: Literal["H", "X"] | None = None) -> str:
 
     if (
         fform == "X"
-        or any(c in string for c in " \"'=<>`\n\r\t\v\f")
+        or any(c in string for c in (
+            " ", '"', "'", "=", "<", ">", "`", "\n", "\r", "\t", "\v", "\f"
+        ))
     ):
         quoted = True
     else:
@@ -739,7 +741,7 @@ def lang_attr(tag: str | Lang, fform: Literal["H", "X"] | None = None, flang: La
 
     tag = Lang.get(tag)
 
-    if fform not in "HX":
+    if fform not in {"H", "X"}:
         raise ValueError("Format must be H or X")
 
     if fform == "H":
@@ -828,18 +830,18 @@ def make_nav_button(button: Literal["f", "p", "n", "l"], flang: Lang | None = No
             ">"
         )
     else:
-        if button in ("f", "l"):
+        if button in {"f", "l"}:
             r.append(attr(get_l(ddict["string"]["nav_button_page_title"], flang=flang, fargs=[get_l(data[f"{data[i]["location"]["series"]}/{data[data[i]["location"]["series"]][button_id]}"]["title"], "t")])))
-        elif button in ("p", "n"):
+        elif button in {"p", "n"}:
             r.append(attr(get_l(ddict["string"]["nav_button_page_title"], fargs=[get_l(data[f"{data[i]["location"]["series"]}/{data[i]["location"][button_id]}"]["title"], "t")])))
         r.append(f"><a href")
-        if button in ("f", "l"):
+        if button in {"f", "l"}:
             r.append(attr(f"../../{data[data[i]["location"]["series"]][button_id]}/{f"{flang}".lower()}/"))
-        elif button in ("p", "n"):
+        elif button in {"p", "n"}:
             r.append(attr(f"../../{data[i]["location"][button_id]}/{f"{flang}".lower()}/"))
         r.append(f" hreflang{attr(f"{flang}")}>")
 
-    r.append(f"<span class{attr("A")} aria-hidden{attr("true")}>{button_arrow}</span><br{close()}{get_l(ddict["string"][f"nav_button_{button_id}"])}")
+    r.append(f"<span aria-hidden{attr("true")} class{attr("A")}>{button_arrow}</span><br{close()}{get_l(ddict["string"][f"nav_button_{button_id}"])}")
 
     if (
         data[i]["location"]["page"]
@@ -882,7 +884,7 @@ def spellvar(string: str, flang: Lang | None = None) -> str:
         flang = Lang.get(flang)
 
     if flang.l == "en":
-        if string.lower() in ("z", "s"):
+        if string.lower() in {"z", "s"}:
             if (
                 flang.t in US_SPELLERS or flang.t == "CA"
                 or flang.v is not None and "oxendict" in flang.v
@@ -891,12 +893,12 @@ def spellvar(string: str, flang: Lang | None = None) -> str:
             else:
                 return string.translate(str.maketrans("Zz", "Ss"))
         # An exception to the above rule
-        elif string.lower() in ("yz", "ys"):
+        elif string.lower() in {"yz", "ys"}:
             if flang.t in US_SPELLERS or flang.t == "CA":
                 return string.translate(str.maketrans("Ss", "Zz"))
             else:
                 return string.translate(str.maketrans("Zz", "Ss"))
-        elif string.lower() in ("se", "ce"):
+        elif string.lower() in {"se", "ce"}:
             if flang.t in US_SPELLERS:
                 return string.translate(str.maketrans("Cc", "Ss"))
             else:
@@ -936,18 +938,22 @@ def text_to_json(string: str) -> str:
 
 
 def text_to_latex(string: str) -> str:
-    for C, R in [("\\", "textbackslash"), ('"', "textquotedbl"),
-                 ("'", "textquotesingle"), ("^", "textasciicircum"),
-                 ("~", "textasciitilde")]:
+    for C, R in (
+        ("\\", "textbackslash"), ('"', "textquotedbl"),
+        ("'", "textquotesingle"), ("^", "textasciicircum"),
+        ("~", "textasciitilde")
+    ):
         C = re.escape(C)
         string = re.sub(fr"{C}(?=[A-Za-z])", lambda _: f"\\{R} ", string)
         string = re.sub(fr"{C}(?![A-Za-z])(?! )", lambda _: f"\\{R}", string)
         string = re.sub(fr"{C}(?= )", lambda _: f"\\{R}\\", string)
-    for c in "#$%&_{}":
+    for c in "#", "$", "%", "&", "_", "{", "}":
         string = string.replace(c, f"\\{c}")
-    for q, w in [("\xa0", "~"), ("‐", "-"), ("–", "--"), ("—", "---"),
-                 ("‘", "`"), ("’", "'"), ("``", "“"), ("''", "”"),
-                 ("\u202f", "\\,"), ("−", "\\(-\\)")]:
+    for q, w in (
+        ("\xa0", "~"), ("‐", "-"), ("–", "--"), ("—", "---"), ("‘", "`"),
+        ("’", "'"), ("``", "“"), ("''", "”"), ("\u202f", "\\,"),
+        ("−", "\\(-\\)")
+    ):
         string = string.replace(q, w)
     return string
 
@@ -1016,8 +1022,10 @@ item_files: list[Path] = [
 
 ddict: dict = {}
 
-for dictionary in ["disclaim", "format", "lang", "license", "month", "region",
-                   "script", "string", "weekday"]:
+for dictionary in (
+    "disclaim", "format", "lang", "license", "month", "region", "script",
+    "string", "weekday"
+):
     with open(Path(DICTS)/f"{dictionary}.json", "r", encoding="utf-8") as f:
         ddict[dictionary] = json.load(f, parse_float=Decimal)
 
@@ -1045,26 +1053,15 @@ if __name__ == "__main__":
 
             make_jsonld(data[i])
 
-            for form in "HX":
-                if form in "HX":
-                    F: list[str] = ["<!DOCTYPE html>\n"]
-
-                    if data[i].get("copyright", {}).get("license"):
-                        F.append("<!-- SPDX-License-Identifier: ")
-                        spdx_license_count: int = len(data[i]["copyright"]["license"])
-                        spdx_license_num: int = 1
-                        for license in data[i]["copyright"]["license"]:
-                            F.append(ddict["license"][license]["spdx"])
-                            if spdx_license_num < spdx_license_count:
-                                F.append(" OR ")
-                                spdx_license_num += 1
-                        F.append(" -->\n")
+            for form in "H", "X":
+                if form in {"H", "X"}:
+                    F: list[str] = []
 
                     # TODO: I don’t think this always works
 
                     styles: str | list[str]
-                    if data.get("config",{}).get("config",{}).get("relative_paths") is True:
-                        if i == "root":
+                    if data.get("config", {}).get("config", {}).get("relative_paths") is True:
+                        if i == "":
                             styles = "../gabel/styles"
                         else:
                             depth: int = i.count("/") + 2
@@ -1076,43 +1073,60 @@ if __name__ == "__main__":
                     else:
                         styles = "/gabel/styles"
 
-                    F.append(
-                        f"<html{lang_attr(f"{lang}")} "
+                    F: list[str] = [
+                        f"<!DOCTYPE html>"
+                        f"<html "
                         f"dir{attr(lang.dir())} "
-                        f"{'xmlns="http://www.w3.org/1999/xhtml" ' if form == "X" else ""}"
                         f"itemscope{attr("")} "
-                        f"itemtype{attr("https://schema.org/WebPage")} "
+                        f"itemtype{attr("https://schema.org/WebPage")}"
+                        f"{lang_attr(f"{lang}")} "
                         f"prefix=\"og: https://ogp.me/ns#\""
+                        f"{' xmlns="http://www.w3.org/1999/xhtml"' if form == "X" else ""}"
                         ">"
+                    ]
 
+                    F.append(
                         f"{"<head>" if form == "X" else ""}"
 
                         f"<meta charset{attr("utf-8")}{close()}"
-                        f'<meta name{attr("viewport")} content=\"width=device-width,initial-scale=1\"{close()}'
+                        f'<meta content=\"width=device-width\" name{attr("viewport")}{close()}'
 
                         f"<title>{get_l(ddict["string"]["html_title"], fargs=[get_l(data[i]["title"], "t")])}</title>"
+                    )
 
-                        f"<meta name{attr("description")} content{attr(get_l(data[i]["description"], "t"))}{close()}"
+                    if data[i].get("copyright", {}).get("license"):
+                        F.append("\n<!-- SPDX-License-Identifier: ")
+                        spdx_license_count: int = len(data[i]["copyright"]["license"])
+                        spdx_license_num: int = 1
+                        for license in data[i]["copyright"]["license"]:
+                            F.append(ddict["license"][license]["spdx"])
+                            if spdx_license_num < spdx_license_count:
+                                F.append(" OR ")
+                                spdx_license_num += 1
+                        F.append(" -->\n")
 
-                        f"<meta name{attr("robots")} content{attr("index,follow")}{close()}"
+                    F.append(
+                        f"<meta content{attr(get_l(data[i]["description"], "t"))} name{attr("description")}{close()}"
 
-                        f"<link rel{attr("canonical")} href{attr(f"{canonical}")} hreflang{attr(f"{lang}")} type{attr("text/html")}{close()}"
+                        f"<meta content{attr("index,follow")} name{attr("robots")}{close()}"
+
+                        f"<link href{attr(f"{canonical}")} hreflang{attr(f"{lang}")} rel{attr("canonical")} type{attr("text/html")}{close()}"
 
                         # TODO: `if type != comic_page` (sh:349)
 
-                        f"<link rel{attr("stylesheet")} href{attr(f"{styles}/mul.css")} hreflang{attr("zxx")}{close()}"
-                        f"<link rel{attr("stylesheet")} href{attr(f"{styles}/{lang.l}.css")} hreflang{attr("zxx")}{close()}"
+                        f"<link href{attr(f"{styles}/mul.css")} hreflang{attr("zxx")} rel{attr("stylesheet")}{close()}"
+                        f"<link href{attr(f"{styles}/{lang.l}.css")} hreflang{attr("zxx")} rel{attr("stylesheet")}{close()}"
                         f"{
-                        f"<link rel{attr("stylesheet")} href{attr(f"{styles}/{data[i]["type"]}.css")} hreflang{attr("zxx")}{close()}"
+                        f"<link href{attr(f"{styles}/{data[i]["type"]}.css")} hreflang{attr("zxx")} rel{attr("stylesheet")}{close()}"
                             if Path(GABEL/"styles"/f"{data[i]["type"]}.css").is_file()
                         else
                             ""
                         }"
 
-                        f"<link rel{attr("external license")} href{attr(get_l(ddict["license"][data[i]["copyright"]["license"][0]]["url"], "i"))}{close()}"
+                        f"<link href{attr(get_l(ddict["license"][data[i]["copyright"]["license"][0]]["url"], "i"))} rel{attr("external license")}{close()}"
                     )
 
-                        # TODO: Prefetches (starting at sh:420)
+                    # TODO: Prefetches (starting at sh:420)
 
                     for o, c, f in (
                         ("description", get_l(data[i]["description"], "t"), None),
@@ -1127,7 +1141,7 @@ if __name__ == "__main__":
                         if f:
                             if not f.is_file():
                                 continue
-                        F.append(f"<meta property{attr(f"og:{o}")} content{attr(c)}{close()}")
+                        F.append(f"<meta content{attr(c)} property{attr(f"og:{o}")}{close()}")
 
                     F.append(
                         f"<script type{attr("application/ld+json")}>"
@@ -1163,18 +1177,19 @@ if __name__ == "__main__":
 
                     if Path(INDEX/i/f"{lang}".lower()/"video.webm").is_file():
                         F.append(
-                            f"<video id{attr("M")} controls{attr("")} poster{attr("image.png")} preload{attr("auto")}>"
+                            f"<video controls{attr("")} id{attr("M")} poster{attr("image.png")} preload{attr("auto")}>"
                             f"<source src{attr("video.webm")} type{attr("video/webm")}{close()}"
                         )
                         if Path(INDEX/i/f"{lang}".lower()/"subs.vtt").is_file():
                             F.append(
-                                f"<track default{attr("")} src{attr("subs.vtt")} srclang{attr(f"{lang}")} kind{attr("subtitles")} "
+                                f"<track default{attr("")} kind{attr("subtitles")} src{attr("subs.vtt")} srclang{attr(f"{lang}")} "
                                 f"label{attr(Lang.say(lang, "t"))}{close()}"
                             )
                         if Path(INDEX/i/f"{lang}".lower()/"cc.vtt").is_file():
                             F.append(
-                                f"<track src{attr("cc.vtt")} srclang{attr(f"{lang}")} kind{attr("captions")} "
-                                f"label{attr(f"{Lang.say(lang, "t")}{get_l(ddict["string"]["cc"])}")}{close()}"
+                                f"<track kind{attr("captions")} "
+                                f"label{attr(f"{Lang.say(lang, "t")}{get_l(ddict["string"]["cc"])}")} "
+                                f"src{attr("cc.vtt")} srclang{attr(f"{lang}")}{close()}"
                             )
                         F.append(
                             f"{get_l(ddict["string"]["video_not_supported"], fargs=[lang, get_l(data[data[i]["location"]["series"]]["title"], "t"), get_l(data[i]["title"], "t"), get_l(data[i]["title"], "t")])}"
@@ -1186,10 +1201,11 @@ if __name__ == "__main__":
                             F.append(f" title{attr(get_l(data[i].get("tooltip", {}), "t"))}")
                         F.append(
                             ">"
-                            f"<img src{attr("image.png")} "
+                            f"<img "
+                            f"alt{attr(get_l(ddict["string"]["see_transcript"]))} "
                             # Validator.nu is not up to date with `fetchpriority`(?)
                             # fetchpriority{attr("high")}
-                            f" alt{attr(get_l(ddict["string"]["see_transcript"]))}{close()}"
+                            f"src{attr("image.png")}{close()}"
                             "</picture>"
                         )
 
@@ -1321,9 +1337,8 @@ if __name__ == "__main__":
                         f"{close("p")}"
 
                         f"<p>{get_l(ddict["string"]["license"])}"
-                        f"<a rel{attr('external license')} href"
-                        f"{attr(get_l(ddict["license"][data[i]["copyright"]["license"][0]]["url"], "i"))}"
-                        ">"
+                        f"<a href{attr(get_l(ddict["license"][data[i]["copyright"]["license"][0]]["url"], "i"))} "
+                        f"rel{attr("external license")}>"
                         f"{get_l(ddict["license"][data[i]["copyright"]["license"][0]]["title"])}"
                     )
                     if ddict["license"][data[i]["copyright"]["license"][0]].get("abbr"):

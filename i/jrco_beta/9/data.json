@@ -41,11 +41,11 @@
       "d": {
         "en": {
           "comment": "The straight apostrophe is intentional, to represent text in a video game.",
-          "Hf": "<span class=\"u m\">brightful</span> On the move!<br{close()}<span class=\"u m\">brightful</span> Uh-oh!<br{close()}<span class=\"u m\">sharkles5</span> stop spamming defaults<br{close()}<span class=\"u m\">brightful</span> I{\"'\"}m using tilt controls!"
+          "Hf": "<span class=\"m u\">brightful</span> On the move!<br{close()}<span class=\"m u\">brightful</span> Uh-oh!<br{close()}<span class=\"m u\">sharkles5</span> stop spamming defaults<br{close()}<span class=\"m u\">brightful</span> I{\"'\"}m using tilt controls!"
         },
         "fr": {
           "comment": "The no-break spaces (instead of narrow no-break spaces) are intentional, to represent text in a video game. The omitted diacritics are how sans_des_requin5 types quickly.",
-          "Hf": "<span class=\"u m\">plein_de_brillant</span> En mouvement\u00a0!<br{close()}<span class=\"u m\">plein_de_brillant</span> Oups\u00a0!<br{close()}<span class=\"u m\">sans_des_requin5</span> arrete de spammer ca<br{close()}<span class=\"u m\">plein_de_brillant</span> Je joue avec le gyroscope\u00a0!"
+          "Hf": "<span class=\"m u\">plein_de_brillant</span> En mouvement\u00a0!<br{close()}<span class=\"m u\">plein_de_brillant</span> Oups\u00a0!<br{close()}<span class=\"m u\">sans_des_requin5</span> arrete de spammer ca<br{close()}<span class=\"m u\">plein_de_brillant</span> Je joue avec le gyroscope\u00a0!"
         }
       }
     },
