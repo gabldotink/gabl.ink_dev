@@ -497,7 +497,7 @@ def get_l(key, fform: Literal["A", "H", "i", "L", "T", "t", "X"] | None = None, 
     else:
         flang = Lang.get(flang)
 
-    formats: LiteralString = "AHiLTtX"
+    formats: set[LiteralString] = {"A", "H", "i", "L", "T", "t", "X"}
     options: list[str] = [f"{flang}", flang.l, "mul", "zxx", "z"]
 
     if fform not in formats:
@@ -873,25 +873,42 @@ def spellvar(string: str, flang: Lang | None = None) -> str:
         flang = lang
     else:
         flang = Lang.get(flang)
-    if flang.l != "en":
-        raise ValueError("Should be used for English only")
 
-    if string.lower() in ("z", "s"):
-        if flang.t in ("US", "CA", "PH") or (flang.v is not None and "oxendict" in flang.v):
-            return string.translate(str.maketrans("Ss", "Zz"))
-        else:
-            return string.translate(str.maketrans("Zz", "Ss"))
-    # An exception to the above rule
-    elif string.lower() in ("yz", "ys"):
-        if flang.t in ("US", "CA", "PH"):
-            return string.translate(str.maketrans("Ss", "Zz"))
-        else:
-            return string.translate(str.maketrans("Zz", "Ss"))
-    elif string.lower() in ("se", "ce"):
-        if flang.t in ("US", "PH"):
-            return string.translate(str.maketrans("Cc", "Ss"))
-        else:
-            return string.translate(str.maketrans("Ss", "Cc"))
+    us_spellers: set[LiteralString] = {"FM", "LR", "MH", "PH", "PW", "US"}
+
+    if flang.l == "en":
+        if string.lower() in ("z", "s"):
+            if (
+                flang.t in us_spellers or flang.t == "CA"
+                or flang.v is not None and "oxendict" in flang.v
+            ):
+                return string.translate(str.maketrans("Ss", "Zz"))
+            else:
+                return string.translate(str.maketrans("Zz", "Ss"))
+        # An exception to the above rule
+        elif string.lower() in ("yz", "ys"):
+            if flang.t in us_spellers or flang.t == "CA":
+                return string.translate(str.maketrans("Ss", "Zz"))
+            else:
+                return string.translate(str.maketrans("Zz", "Ss"))
+        elif string.lower() in ("se", "ce"):
+            if flang.t in us_spellers:
+                return string.translate(str.maketrans("Cc", "Ss"))
+            else:
+                return string.translate(str.maketrans("Ss", "Cc"))
+        elif string.lower() == "o":
+            if flang.t in us_spellers:
+                return string
+            else:
+                if string == "O":
+                    return "OU"
+                else:
+                    return "ou"
+        elif string.lower() == "ou":
+            if flang.t in us_spellers:
+                return string[:-1]
+            else:
+                return string
 
 
 def text_to_html(string: str, fform: Literal["H", "X"] | None = None) -> str:
