@@ -8,7 +8,7 @@
 body,
 ::cue,
 math {
-  font-family: "Noto Serif", serif;
+  font-family: Noto Serif, serif;
 }
 
 em {
@@ -16,5 +16,5 @@ em {
 }
 
 code, .m {
-  font-family: "Noto Sans Mono", monospace;
+  font-family: Noto Sans Mono, monospace;
 }

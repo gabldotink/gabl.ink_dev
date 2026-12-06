@@ -35,17 +35,17 @@ class Date:
     ):
         if (m is not None) and (m < 1 or m > 12):
             raise ValueError("Invalid month")
-        elif (d is not None) and (d < 1 or d > 31):
+        if (d is not None) and (d < 1 or d > 31):
             raise ValueError("Invalid day")
-        elif (h is not None) and (h < 0 or h > 23):
+        if (h is not None) and (h < 0 or h > 23):
             raise ValueError("Invalid hour")
-        elif (n is not None) and (n < 0 or m > 59):
+        if (n is not None) and (n < 0 or n > 59):
             raise ValueError("Invalid minute")
-        elif (s is not None) and (s < 0 or s > 60):
+        if (s is not None) and (s < 0 or s > 60):
             raise ValueError("Invalid second")
-        elif (f is not None) and (f < 0 or f > 999):
+        if (f is not None) and (f < 0 or f > 999):
             raise ValueError("Invalid fractional second")
-        elif (z is not None) and (z < -720 or z > 840):
+        if (z is not None) and (z < -720 or z > 840):
             raise ValueError("Invalid time offset")
 
         self.y: int | None = y
@@ -242,9 +242,9 @@ class Lang:
     ):
         if not re.fullmatch(r"^[a-z]{2,3}$", l):
             raise ValueError("Invalid language subtag")
-        elif (s is not None) and not re.fullmatch(r"^[A-Z][a-z]{3}$", s):
+        if (s is not None) and not re.fullmatch(r"^[A-Z][a-z]{3}$", s):
             raise ValueError("Invalid script subtag")
-        elif (t is not None) and not re.fullmatch(r"^[A-Z]{2}$|^[0-9]{3}$", t):
+        if (t is not None) and not re.fullmatch(r"^[A-Z]{2}$|^[0-9]{3}$", t):
             raise ValueError("Invalid territory subtag")
 
         # language
