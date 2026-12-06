@@ -269,7 +269,6 @@ class Lang:
              v: list[str] | None = None,
              x: str | None = None
     ) -> "Lang":
-        i: bool
         if s:
             i = False
         else:
@@ -516,13 +515,15 @@ def get_l(key, fform: Literal["A", "H", "i", "L", "T", "t", "X"] | None = None, 
         else:
             return get_l(key, to_find[0], to_find[1], fargs)
 
+    to_check: dict
+
     # ASCII
     if fform == "A":
         for o in options:
             if o == "z":
                 return ""
 
-            to_check: dict = key.get(o, {})
+            to_check = key.get(o, {})
 
             if "A" in to_check:
                 return text_to_html(to_check["A"])
@@ -538,7 +539,7 @@ def get_l(key, fform: Literal["A", "H", "i", "L", "T", "t", "X"] | None = None, 
             if o == "z":
                 return ""
 
-            to_check: dict = key.get(o, {})
+            to_check = key.get(o, {})
 
             if "H" in to_check:
                 return to_check["H"]
@@ -567,7 +568,7 @@ def get_l(key, fform: Literal["A", "H", "i", "L", "T", "t", "X"] | None = None, 
             if o == "z":
                 return ""
 
-            to_check: dict = key.get(o, {})
+            to_check = key.get(o, {})
 
             if "i" in to_check:
                 return to_check["i"]
@@ -583,7 +584,7 @@ def get_l(key, fform: Literal["A", "H", "i", "L", "T", "t", "X"] | None = None, 
             if o == "z":
                 return ""
 
-            to_check: dict = key.get(o, {})
+            to_check = key.get(o, {})
 
             if "L" in to_check:
                 return to_check["L"]
@@ -617,7 +618,7 @@ def get_l(key, fform: Literal["A", "H", "i", "L", "T", "t", "X"] | None = None, 
             if o == "z":
                 return ""
 
-            to_check: dict = key.get(o, {})
+            to_check = key.get(o, {})
 
             if "Tf" in to_check:
                 return eval(f"f'{to_check["Tf"]}'")
@@ -643,7 +644,7 @@ def get_l(key, fform: Literal["A", "H", "i", "L", "T", "t", "X"] | None = None, 
             if o == "z":
                 return ""
 
-            to_check: dict = key.get(o, {})
+            to_check = key.get(o, {})
 
             if "t" in to_check:
                 return to_check["t"]
@@ -665,7 +666,7 @@ def get_l(key, fform: Literal["A", "H", "i", "L", "T", "t", "X"] | None = None, 
             if o == "z":
                 return ""
 
-            to_check: dict = key.get(o, {})
+            to_check = key.get(o, {})
 
             if "X" in to_check:
                 return to_check["X"]
@@ -727,7 +728,7 @@ def id_parent(id_i: str) -> str | None:
         return None
 
 
-def lang_attr(tag: str | Lang, fform: Literal["H", "X"] | None = None, flang: Lang = None) -> str:
+def lang_attr(tag: str | Lang, fform: Literal["H", "X"] | None = None, flang: Lang | None = None) -> str:
     if flang is None:
         flang = lang
     if fform is None:
@@ -1032,8 +1033,9 @@ if __name__ == "__main__":
         if data[i]["type"] != "comic_page":
             continue
 
+        lang: Lang
         for lang in data[i]["langs"]:
-            lang: Lang = Lang.get(lang)
+            lang = Lang.get(lang)
 
             canonical: str = f"https://gabl.ink/i/{i}/{f"{lang}".lower()}/"
 
@@ -1055,18 +1057,20 @@ if __name__ == "__main__":
                         F.append(" -->\n")
 
                     # TODO: I don’t think this always works
+
+                    styles: str | list[str]
                     if data.get("config",{}).get("config",{}).get("relative_paths") is True:
                         if i == "root":
-                            styles: str = "../gabel/styles"
+                            styles = "../gabel/styles"
                         else:
                             depth: int = i.count("/") + 2
-                            styles: list[str] = ["../"]
+                            styles = ["../"]
                             for d in range(depth):
                                 styles.append("../")
                             styles.append("gabel/styles")
-                            styles: str = "".join(styles)
+                            styles = "".join(styles)
                     else:
-                        styles: str = "/gabel/styles"
+                        styles = "/gabel/styles"
 
                     F.append(
                         f"<html{lang_attr(f"{lang}")} "
