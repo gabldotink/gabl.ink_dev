@@ -1091,13 +1091,13 @@ if __name__ == "__main__":
 
                     for o, c, f in (
                         ("description", get_l(data[i]["description"], "t"), None),
-                        ("image", f"{canonical}image.png", Path(INDEX)/data[i]["id"]/f"{lang}".lower()/"image.png"),
+                        ("image", f"{canonical}image.png", Path(INDEX)/i/f"{lang}".lower()/"image.png"),
                         ("locale", f"{lang.l}_{lang.t}", None),
                         ("site_name", "gabl.ink", None),
                         ("title", get_l(data[i]["title"], "t"), None),
                         ("type", "article", None),
                         ("url", canonical, None),
-                        ("video", f"{canonical}video.webm", Path(INDEX)/data[i]["id"]/f"{lang}".lower()/"video.webm")
+                        ("video", f"{canonical}video.webm", Path(INDEX)/i/f"{lang}".lower()/"video.webm")
                     ):
                         if f:
                             if not f.is_file():
