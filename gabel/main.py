@@ -488,6 +488,9 @@ def get_i(i_item_file: Path) -> str:
         return item_obj["id"]
 
 
+FORMATS: set[LiteralString] = {"A", "H", "i", "L", "T", "t", "X"}
+
+
 def get_l(key, fform: Literal["A", "H", "i", "L", "T", "t", "X"] | None = None, flang: Lang | str | None = None, fargs: list | None = None) -> str:
     if fform is None:
         fform = form
@@ -496,17 +499,16 @@ def get_l(key, fform: Literal["A", "H", "i", "L", "T", "t", "X"] | None = None, 
     else:
         flang = Lang.get(flang)
 
-    formats: set[LiteralString] = {"A", "H", "i", "L", "T", "t", "X"}
     options: list[str] = [f"{flang}", flang.l, "mul", "zxx", "z"]
 
-    if fform not in formats:
+    if fform not in FORMATS:
         raise ValueError("Invalid format given")
 
     def find_equals(pointer: str) -> str:
         to_find: tuple = key[o][f"{pointer}e"].split("_")
 
         # TODO: catch invalid equals
-        if to_find[0] and to_find[0] not in formats:
+        if to_find[0] and to_find[0] not in FORMATS:
             raise ValueError("Equals does not contain a valid format")
         elif to_find[0] and not to_find[1]:
             return get_l(key, to_find[0], flang, fargs)
@@ -869,18 +871,19 @@ def resolve_i(to_resolve: str) -> str:
         return Path(INDEX/t).resolve(strict=True).as_posix()
 
 
+US_SPELLERS: set[LiteralString] = {"FM", "LR", "MH", "PH", "PW", "US"}
+
+
 def spellvar(string: str, flang: Lang | None = None) -> str:
     if flang is None:
         flang = lang
     else:
         flang = Lang.get(flang)
 
-    us_spellers: set[LiteralString] = {"FM", "LR", "MH", "PH", "PW", "US"}
-
     if flang.l == "en":
         if string.lower() in ("z", "s"):
             if (
-                flang.t in us_spellers or flang.t == "CA"
+                flang.t in US_SPELLERS or flang.t == "CA"
                 or flang.v is not None and "oxendict" in flang.v
             ):
                 return string.translate(str.maketrans("Ss", "Zz"))
@@ -888,17 +891,17 @@ def spellvar(string: str, flang: Lang | None = None) -> str:
                 return string.translate(str.maketrans("Zz", "Ss"))
         # An exception to the above rule
         elif string.lower() in ("yz", "ys"):
-            if flang.t in us_spellers or flang.t == "CA":
+            if flang.t in US_SPELLERS or flang.t == "CA":
                 return string.translate(str.maketrans("Ss", "Zz"))
             else:
                 return string.translate(str.maketrans("Zz", "Ss"))
         elif string.lower() in ("se", "ce"):
-            if flang.t in us_spellers:
+            if flang.t in US_SPELLERS:
                 return string.translate(str.maketrans("Cc", "Ss"))
             else:
                 return string.translate(str.maketrans("Ss", "Cc"))
         elif string.lower() == "o":
-            if flang.t in us_spellers:
+            if flang.t in US_SPELLERS:
                 return string
             else:
                 if string == "O":
@@ -906,7 +909,7 @@ def spellvar(string: str, flang: Lang | None = None) -> str:
                 else:
                     return "ou"
         elif string.lower() == "ou":
-            if flang.t in us_spellers:
+            if flang.t in US_SPELLERS:
                 return string[:-1]
             else:
                 return string
