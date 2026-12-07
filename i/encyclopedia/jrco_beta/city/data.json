@@ -7,10 +7,10 @@
   "name": {
     "label": {
       "en": {
-        "A": "city"
+        "t": "city"
       },
       "fr": {
-        "A": "ville"
+        "t": "ville"
       }
     }
   },

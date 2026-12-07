@@ -90,25 +90,6 @@
     "extension": "xhtml",
     "type": "application/xhtml+xml"
   },
-  "A": {
-    "name": {
-      "en": {
-        "t": "ASCII",
-        "H": "<abbr title=\"American Standard Code for Information Exchange\">ASCII</abbr>"
-      },
-      "mul": {
-        "te": "en",
-        "Hf": "<abbr lang{attr('en')} title=\"American Standard Code for Information Exchange\"><span lang{attr(f'{flang}')}>ASCII</span></abbr>"
-      }
-    },
-    "description": {
-      "en": {
-        "t": "A subset of text exclusively using the 127\u00a0characters of the American Standard Code for Information Interchange (ASCII)."
-      }
-    },
-    "extension": "txt",
-    "type": "text/plain"
-  },
   "i": {
     "name": {
       "en": {

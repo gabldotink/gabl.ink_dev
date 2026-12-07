@@ -3,13 +3,13 @@
     "dir": "ltr",
     "name": {
       "en": {
-        "A": "Latin script"
+        "t": "Latin script"
       },
       "fr": {
         "t": "écriture latine"
       },
       "es": {
-        "A": "escritura latina"
+        "t": "escritura latina"
       }
     },
     "alt": [
@@ -17,7 +17,7 @@
         "lang": "ja",
         "name": {
           "en": {
-            "A": "Romaji"
+            "t": "Romaji"
           },
           "ja": {
             "t": "ローマ字"
@@ -42,7 +42,7 @@
         "t": "kiríllica"
       },
       "en": {
-        "A": "Cyrillic script"
+        "t": "Cyrillic script"
       },
       "fr": {
         "t": "écriture cyrillique"
@@ -65,13 +65,13 @@
         "t": "かんじ、ひらがな、カタカナ"
       },
       "ja-Latn-hepburn": {
-        "A": "kanji, hiragana, katakana"
+        "t": "kanji, hiragana, katakana"
       },
       "en": {
-        "A": "kanji, hiragana, and katakana"
+        "t": "kanji, hiragana, and katakana"
       },
       "fr": {
-        "A": "kanji, hiragana et katakana"
+        "t": "kanji, hiragana et katakana"
       }
     }
   },
@@ -91,7 +91,7 @@
         "t": "平仮名"
       },
       "ja-Latn": {
-        "A": "hiragana"
+        "t": "hiragana"
       },
       "en": {
         "e": "ja-Latn"
@@ -120,7 +120,7 @@
         "t": "かたかな"
       },
       "ja-Latn": {
-        "A": "katakana"
+        "t": "katakana"
       },
       "en": {
         "e": "ja-Latn"
@@ -137,10 +137,10 @@
         "t": "한글과 한자"
       },
       "en": {
-        "Af": "hangul and {italic('hanja',[lang_attr('ko-Latn')])}"
+        "tf": "hangul and {italic('hanja',[lang_attr('ko-Latn')])}"
       },
       "fr": {
-        "Af": "{italic('hangeul',[lang_attr('ko-Latn')])} et {italic('hanja',[lang_attr('ko-Latn')])}"
+        "tf": "{italic('hangeul',[lang_attr('ko-Latn')])} et {italic('hanja',[lang_attr('ko-Latn')])}"
       }
     }
   },
@@ -154,13 +154,13 @@
         "t": "韓㐎"
       },
       "ko-Latn": {
-        "A": "hangeul"
+        "t": "hangeul"
       },
       "en": {
-        "A": "hangul"
+        "t": "hangul"
       },
       "fr": {
-        "Af": "{italic('hangeul',[lang_attr('ko-Latn')])}"
+        "tf": "{italic('hangeul',[lang_attr('ko-Latn')])}"
       }
     }
   },
@@ -168,10 +168,10 @@
     "dir": "ltr",
     "name": {
       "en": {
-        "A": "Traditional Han script"
+        "t": "Traditional Han script"
       },
       "fr": {
-        "A": "sinogrammes traditionnels"
+        "t": "sinogrammes traditionnels"
       }
     },
     "alt": [
@@ -179,10 +179,10 @@
         "lang": "zh",
         "name": {
           "en": {
-            "A": "Traditional"
+            "t": "Traditional"
           },
           "fr": {
-            "A": "traditionnel"
+            "t": "traditionnel"
           }
         }
       }
@@ -192,10 +192,10 @@
     "dir": "ltr",
     "name": {
       "en": {
-        "A": "Simplified Han script"
+        "t": "Simplified Han script"
       },
       "fr": {
-        "A": "sinogrammes simplifiés"
+        "t": "sinogrammes simplifiés"
       }
     },
     "alt": [
@@ -203,10 +203,10 @@
         "lang": "zh",
         "name": {
           "en": {
-            "A": "Simplified"
+            "t": "Simplified"
           },
           "fr": {
-            "A": "simplifié"
+            "t": "simplifié"
           }
         }
       }
@@ -216,10 +216,10 @@
     "dir": "ltr",
     "name": {
       "en": {
-        "A": "Han script"
+        "t": "Han script"
       },
       "fr": {
-        "A": "sinogrammes"
+        "t": "sinogrammes"
       },
       "zh-Hant": {
         "t": "漢字"
@@ -234,7 +234,7 @@
         "t": "かんじ"
       },
       "ja-Latn-hepburn": {
-        "A": "kanji"
+        "t": "kanji"
       },
       "ko": {
         "t": "한자"
@@ -243,7 +243,7 @@
         "e": "zh-Hant"
       },
       "ko-Latn": {
-        "A": "hanja"
+        "t": "hanja"
       }
     },
     "alt": [
@@ -251,7 +251,7 @@
         "lang": "ja",
         "name": {
           "en": {
-            "A": "kanji"
+            "t": "kanji"
           },
           "fr": {
             "e": "en"
@@ -262,7 +262,7 @@
         "lang": "ko",
         "name": {
           "en": {
-            "Af": "{italic('hanja',[lang_attr('ko-Latn')])}"
+            "tf": "{italic('hanja',[lang_attr('ko-Latn')])}"
           },
           "fr": {
             "e": "en"
@@ -281,13 +281,13 @@
         "t": "ひらがなとかたかな"
       },
       "ja-Latn": {
-        "A": "hiragana to katakana"
+        "t": "hiragana to katakana"
       },
       "en": {
-        "A": "hiragana and katakana"
+        "t": "hiragana and katakana"
       },
       "fr": {
-        "A": "hiragana et katakana"
+        "t": "hiragana et katakana"
       }
     }
   }

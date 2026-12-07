@@ -4,126 +4,126 @@
     {
       "name": {
         "en": {
-          "A": "January"
+          "t": "January"
         },
         "fr": {
-          "A": "janvier"
+          "t": "janvier"
         },
         "es": {
-          "A": "enero"
+          "t": "enero"
         },
         "eo": {
           "comment": "All months end in _o_ in Esperanto",
-          "A": "januar"
+          "t": "januar"
         }
       }
     },
     {
       "name": {
         "en": {
-          "A": "February"
+          "t": "February"
         },
         "fr": {
           "t": "février"
         },
         "es": {
-          "A": "febrero"
+          "t": "febrero"
         },
         "eo": {
-          "A": "februar"
+          "t": "februar"
         }
       }
     },
     {
       "name": {
         "en": {
-          "A": "March"
+          "t": "March"
         },
         "fr": {
-          "A": "mars"
+          "t": "mars"
         },
         "es": {
-          "A": "marzo"
+          "t": "marzo"
         },
         "eo": {
-          "A": "mart"
+          "t": "mart"
         }
       }
     },
     {
       "name": {
         "en": {
-          "A": "April"
+          "t": "April"
         },
         "fr": {
-          "A": "avril"
+          "t": "avril"
         },
         "es": {
-          "A": "abril"
+          "t": "abril"
         },
         "eo": {
-          "A": "april"
+          "t": "april"
         }
       }
     },
     {
       "name": {
         "en": {
-          "A": "May"
+          "t": "May"
         },
         "fr": {
-          "A": "mai"
+          "t": "mai"
         },
         "es": {
-          "A": "mayo"
+          "t": "mayo"
         },
         "eo": {
-          "A": "maj"
+          "t": "maj"
         }
       }
     },
     {
       "name": {
         "en": {
-          "A": "June"
+          "t": "June"
         },
         "fr": {
-          "A": "juin"
+          "t": "juin"
         },
         "es": {
-          "A": "junio"
+          "t": "junio"
         },
         "eo": {
-          "A": "juni"
+          "t": "juni"
         }
       }
     },
     {
       "name": {
         "en": {
-          "A": "July"
+          "t": "July"
         },
         "fr": {
-          "A": "juillet"
+          "t": "juillet"
         },
         "es": {
-          "A": "julio"
+          "t": "julio"
         },
         "eo": {
-          "A": "juli"
+          "t": "juli"
         }
       }
     },
     {
       "name": {
         "en": {
-          "A": "August"
+          "t": "August"
         },
         "fr": {
           "t": "août"
         },
         "es": {
-          "A": "agosto"
+          "t": "agosto"
         },
         "eo": {
           "t": "aŭgust"
@@ -133,64 +133,64 @@
     {
       "name": {
         "en": {
-          "A": "September"
+          "t": "September"
         },
         "fr": {
-          "A": "septembre"
+          "t": "septembre"
         },
         "es": {
-          "A": "septiembre"
+          "t": "septiembre"
         },
         "eo": {
-          "A": "septembr"
+          "t": "septembr"
         }
       }
     },
     {
       "name": {
         "en": {
-          "A": "October"
+          "t": "October"
         },
         "fr": {
-          "A": "octobre"
+          "t": "octobre"
         },
         "es": {
-          "A": "octubre"
+          "t": "octubre"
         },
         "eo": {
-          "A": "oktobr"
+          "t": "oktobr"
         }
       }
     },
     {
       "name": {
         "en": {
-          "A": "November"
+          "t": "November"
         },
         "fr": {
-          "A": "novembre"
+          "t": "novembre"
         },
         "es": {
-          "A": "noviembre"
+          "t": "noviembre"
         },
         "eo": {
-          "A": "novembr"
+          "t": "novembr"
         }
       }
     },
     {
       "name": {
         "en": {
-          "A": "December"
+          "t": "December"
         },
         "fr": {
           "t": "décembre"
         },
         "es": {
-          "A": "diciembre"
+          "t": "diciembre"
         },
         "eo": {
-          "A": "decembr"
+          "t": "decembr"
         }
       }
     }

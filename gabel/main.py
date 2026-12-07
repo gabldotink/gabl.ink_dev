@@ -491,10 +491,10 @@ def get_i(i_item_file: Path) -> str:
         return item_obj["id"]
 
 
-FORMATS: set[LiteralString] = {"A", "H", "i", "L", "T", "t", "X"}
+FORMATS: set[LiteralString] = {"H", "i", "L", "T", "t", "X"}
 
 
-def get_l(key, fform: Literal["A", "H", "i", "L", "T", "t", "X"] | None = None, flang: Lang | str | None = None, fargs: list | None = None) -> str:
+def get_l(key, fform: Literal["H", "i", "L", "T", "t", "X"] | None = None, flang: Lang | str | None = None, fargs: list | None = None) -> str:
     if fform is None:
         fform = form
     if flang is None:
@@ -522,24 +522,8 @@ def get_l(key, fform: Literal["A", "H", "i", "L", "T", "t", "X"] | None = None, 
 
     to_check: dict
 
-    # ASCII
-    if fform == "A":
-        for o in options:
-            if o == "z":
-                return ""
-
-            to_check = key.get(o, {})
-
-            if "A" in to_check:
-                return text_to_html(to_check["A"])
-            elif "Af" in to_check:
-                return eval(f"f'{to_check["Af"]}'")
-            elif "Ae" in to_check:
-                return text_to_html(find_equals("A"))
-            elif "e" in to_check:
-                return get_l(key, "A", Lang.get(to_check["e"]), fargs)
     # HTML5
-    elif fform == "H":
+    if fform == "H":
         for o in options:
             if o == "z":
                 return ""
@@ -559,12 +543,6 @@ def get_l(key, fform: Literal["A", "H", "i", "L", "T", "t", "X"] | None = None, 
                 return f"{text_to_html(eval(f"f'{to_check["tf"]}'"))}"
             elif "te" in to_check:
                 return text_to_html(find_equals("t"))
-            elif "A" in to_check:
-                return text_to_html(to_check["A"])
-            elif "Af" in to_check:
-                return eval(f"f'{to_check["Af"]}'")
-            elif "Ae" in to_check:
-                return text_to_html(find_equals("A"))
             elif "e" in to_check:
                 return get_l(key, "H", Lang.get(to_check["e"]), fargs)
     # identifier
@@ -609,12 +587,6 @@ def get_l(key, fform: Literal["A", "H", "i", "L", "T", "t", "X"] | None = None, 
                 return f"{text_to_latex(eval(f"f'{to_check["tf"]}'"))}"
             elif "te" in to_check:
                 return text_to_latex(find_equals("t"))
-            elif "A" in to_check:
-                return text_to_latex(to_check["A"])
-            elif "Af" in to_check:
-                return f"{text_to_latex(eval(f"f'{to_check["tf"]}'"))}"
-            elif "Ae" in to_check:
-                return text_to_latex(find_equals("A"))
             elif "e" in to_check:
                 return get_l(key, "L", Lang.get(to_check["e"]), fargs)
     # TeX
@@ -635,12 +607,6 @@ def get_l(key, fform: Literal["A", "H", "i", "L", "T", "t", "X"] | None = None, 
                 return eval(f"{text_to_latex(f"{to_check["tf"]}")}")
             elif "te" in to_check:
                 return text_to_latex(find_equals("t"))
-            elif "A" in to_check:
-                return text_to_latex(to_check["A"])
-            elif "Af" in to_check:
-                return eval(f"{text_to_latex(f"{to_check["Af"]}")}")
-            elif "Ae" in to_check:
-                return text_to_latex(find_equals("A"))
             elif "e" in to_check:
                 return get_l(key, "T", Lang.get(to_check["e"]), fargs)
     # text
@@ -657,12 +623,6 @@ def get_l(key, fform: Literal["A", "H", "i", "L", "T", "t", "X"] | None = None, 
                 return eval(f"f'{to_check["tf"]}'")
             elif "te" in to_check:
                 return find_equals("t")
-            elif "A" in to_check:
-                return to_check["A"]
-            elif "Af" in to_check:
-                return eval(f"f'{to_check["Af"]}'")
-            elif "Ae" in to_check:
-                return find_equals("A")
             elif "e" in to_check:
                 return get_l(key, "t", Lang.get(to_check["e"]), fargs)
     # XML syntax for HTML
@@ -691,12 +651,6 @@ def get_l(key, fform: Literal["A", "H", "i", "L", "T", "t", "X"] | None = None, 
                 return eval(f"f'{to_check["tf"]}'")
             elif "te" in to_check:
                 return text_to_html(find_equals("t"))
-            elif "A" in to_check:
-                return text_to_html(to_check["A"])
-            elif "Af" in to_check:
-                return eval(f"f'{to_check["Af"]}'")
-            elif "Ae" in to_check:
-                return text_to_html(find_equals("A"))
             elif "e" in to_check:
                 return get_l(key, "X", Lang.get(to_check["e"]), fargs)
 
@@ -739,7 +693,7 @@ def italic(string: str, attrs: list[str] | None = None, fform: str | None = None
 
     r: list[str] = []
 
-    if fform in {"A", "t"}:
+    if fform == "t":
         return string
     if fform in {"H", "X"}:
         r: list[str] = ["<i"]

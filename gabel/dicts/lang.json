@@ -2,16 +2,16 @@
   "en": {
     "name": {
       "en": {
-        "A": "English"
+        "t": "English"
       },
       "fr": {
-        "A": "anglais"
+        "t": "anglais"
       },
       "es": {
         "t": "inglés"
       },
       "eo": {
-        "A": "la angla"
+        "t": "la angla"
       },
       "ja": {
         "t": "英語"
@@ -23,7 +23,7 @@
         "e": "ja-Hira"
       },
       "ja-Latn": {
-        "A": "Eigo"
+        "t": "Eigo"
       }
     },
     "script": "latn"
@@ -31,7 +31,7 @@
   "fr": {
     "name": {
       "en": {
-        "A": "French"
+        "t": "French"
       },
       "fr": {
         "t": "français"
@@ -40,7 +40,7 @@
         "t": "francés"
       },
       "eo": {
-        "A": "la franco"
+        "t": "la franco"
       },
       "ja": {
         "t": "フランス語"
@@ -49,7 +49,7 @@
         "t": "フランスご"
       },
       "ja-Latn": {
-        "A": "Furansugo"
+        "t": "Furansugo"
       }
     },
     "script": "latn"
@@ -60,13 +60,13 @@
         "t": "español"
       },
       "en": {
-        "A": "Spanish"
+        "t": "Spanish"
       },
       "fr": {
-        "A": "espagnol"
+        "t": "espagnol"
       },
       "eo": {
-        "A": "la hispana"
+        "t": "la hispana"
       },
       "ja": {
         "t": "スペイン語"
@@ -75,7 +75,7 @@
         "t": "スペインご"
       },
       "ja-Latn": {
-        "A": "Supeingo"
+        "t": "Supeingo"
       }
     },
     "script": "latn"
@@ -86,10 +86,10 @@
         "t": "português"
       },
       "en": {
-        "A": "Portuguese"
+        "t": "Portuguese"
       },
       "fr": {
-        "A": "portugais"
+        "t": "portugais"
       },
       "es": {
         "t": "portugués"
@@ -101,7 +101,7 @@
         "t": "ポルトガルご"
       },
       "ja-Latn": {
-        "A": "Porutogarugo"
+        "t": "Porutogarugo"
       }
     },
     "script": "latn"
@@ -109,16 +109,16 @@
   "tok": {
     "name": {
       "tok": {
-        "A": "toki pona"
+        "t": "toki pona"
       },
       "en": {
-        "A": "Toki Pona"
+        "t": "Toki Pona"
       },
       "fr": {
         "e": "tok"
       },
       "eo": {
-        "A": "Tokipono"
+        "t": "Tokipono"
       },
       "ja": {
         "t": "トキポナ"
@@ -130,7 +130,7 @@
         "e": "ja"
       },
       "ja-Latn": {
-        "A": "Tokipona"
+        "t": "Tokipona"
       }
     },
     "script": "latn"
@@ -144,13 +144,13 @@
         "t": "rússkij"
       },
       "en": {
-        "A": "Russian"
+        "t": "Russian"
       },
       "fr": {
-        "A": "russe"
+        "t": "russe"
       },
       "eo": {
-        "A": "la rusa"
+        "t": "la rusa"
       }
     },
     "script": "cyrl"
@@ -167,19 +167,19 @@
         "e": "ja-Hira"
       },
       "ja-Latn": {
-        "A": "Nihongo"
+        "t": "Nihongo"
       },
       "zh": {
         "t": "日文"
       },
       "en": {
-        "A": "Japanese"
+        "t": "Japanese"
       },
       "fr": {
-        "A": "japonais"
+        "t": "japonais"
       },
       "eo": {
-        "A": "la japana"
+        "t": "la japana"
       }
     },
     "script": "jpan"
@@ -205,10 +205,10 @@
         "t": "Chūgokugo"
       },
       "en": {
-        "A": "Chinese"
+        "t": "Chinese"
       },
       "fr": {
-        "A": "chinois"
+        "t": "chinois"
       },
       "eo": {
         "t": "la ĉina"
@@ -222,16 +222,16 @@
         "t": "한국어"
       },
       "ko-Latn": {
-        "A": "Hangugeo"
+        "t": "Hangugeo"
       },
       "en": {
-        "A": "Korean"
+        "t": "Korean"
       },
       "fr": {
         "t": "coréen"
       },
       "eo": {
-        "A": "la korea"
+        "t": "la korea"
       }
     },
     "script": "kore"
@@ -239,7 +239,7 @@
   "eo": {
     "name": {
       "eo": {
-        "A": "Esperanto"
+        "t": "Esperanto"
       },
       "en": {
         "e": "eo"
@@ -257,7 +257,7 @@
         "e": "ja"
       },
       "ja-Latn": {
-        "A": "Esuperanto"
+        "t": "Esuperanto"
       }
     },
     "script": "latn"
@@ -265,10 +265,10 @@
   "mul": {
     "name": {
       "en": {
-        "A": "Multiple languages"
+        "t": "Multiple languages"
       },
       "fr": {
-        "A": "Plusieurs langues"
+        "t": "Plusieurs langues"
       }
     },
     "script": "latn"
@@ -276,7 +276,7 @@
   "zxx": {
     "name": {
       "en": {
-        "A": "No linguistic content"
+        "t": "No linguistic content"
       }
     }
   }

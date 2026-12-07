@@ -1,42 +1,42 @@
 {
   "share_this_page": {
     "en": {
-      "A": "Share this page"
+      "t": "Share this page"
     },
     "fr": {
-      "A": "Partager ce page"
+      "t": "Partager ce page"
     }
   },
   "validate_this_page": {
     "en": {
-      "A": "Validate this page"
+      "t": "Validate this page"
     },
     "fr": {
-      "A": "Valider ce page"
+      "t": "Valider ce page"
     }
   },
   "share_with": {
     "en": {
-      "A": "Share with "
+      "t": "Share with "
     },
     "fr": {
-      "A": "Partagez avec "
+      "t": "Partagez avec "
     }
   },
   "validate_with": {
     "en": {
-      "A": "Validate with "
+      "t": "Validate with "
     },
     "fr": {
-      "A": "Validez avec "
+      "t": "Validez avec "
     }
   },
   "validate_as": {
     "en": {
-      "A": " as "
+      "t": " as "
     },
     "fr": {
-      "A": " en tant que "
+      "t": " en tant que "
     }
   },
   "gabldotink_series_page": {
@@ -49,10 +49,10 @@
   },
   "from_gabldotink": {
     "en": {
-      "A": "From https://gabl.ink/ : "
+      "t": "From https://gabl.ink/ : "
     },
     "fr": {
-      "A": "De https://gabl.ink/ : "
+      "t": "De https://gabl.ink/ : "
     }
   }
 }

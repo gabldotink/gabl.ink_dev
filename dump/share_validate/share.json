@@ -2,13 +2,13 @@
   "email": {
     "name": {
       "en": {
-        "A": "email"
+        "t": "email"
       },
       "fr-FR": {
         "e": "en"
       },
       "fr-CA": {
-        "A": "courriel"
+        "t": "courriel"
       }
     },
     "base": "mailto:?",
@@ -22,10 +22,10 @@
   "sms": {
     "name": {
       "en": {
-        "A": "text messaging"
+        "t": "text messaging"
       },
       "fr": {
-        "A": "messagerie texto"
+        "t": "messagerie texto"
       }
     },
     "base": "sms:?",
@@ -36,7 +36,7 @@
   "x": {
     "name": {
       "en": {
-        "A": "X",
+        "t": "X",
         "H": "<cite>X</cite>"
       },
       "mul": {
@@ -57,11 +57,11 @@
   "reddit": {
     "name": {
       "en": {
-        "A": "Reddit",
+        "t": "Reddit",
         "H": "<cite>Reddit</cite>"
       },
       "mul": {
-        "Ae": "en",
+        "te": "en",
         "Hf": "<cite {lang_attr('en')}>Reddit</cite>"
       }
     },
@@ -76,11 +76,11 @@
   "facebook": {
     "name": {
       "en": {
-        "A": "Facebook",
+        "t": "Facebook",
         "H": "<cite>Facebook</cite>"
       },
       "mul": {
-        "Ae": "en",
+        "te": "en",
         "Hf": "<cite {lang_attr('en')}>Facebook</cite>"
       }
     },
@@ -92,11 +92,11 @@
   "telegram": {
     "name": {
       "en": {
-        "A": "Telegram",
+        "t": "Telegram",
         "H": "<cite>Telegram</cite>"
       },
       "mul": {
-        "Ae": "en",
+        "te": "en",
         "Hf": "<cite {lang_attr('en')}>Telegram</cite>"
       }
     },
@@ -111,11 +111,11 @@
   "bluesky": {
     "name": {
       "en": {
-        "A": "Bluesky",
+        "t": "Bluesky",
         "H": "<cite>Bluesky</cite>"
       },
       "mul": {
-        "Ae": "en",
+        "te": "en",
         "Hf": "<cite {lang_attr('en')}>Bluesky</cite>"
       }
     },
@@ -127,11 +127,11 @@
   "whatsapp": {
     "name": {
       "en": {
-        "A": "WhatsApp",
+        "t": "WhatsApp",
         "H": "<cite>WhatsApp</cite>"
       },
       "mul": {
-        "Ae": "en",
+        "te": "en",
         "Hf": "<cite {lang_attr('en')}>WhatsApp</cite>"
       }
     },
@@ -143,11 +143,11 @@
   "mastodon": {
     "name": {
       "en": {
-        "A": "Mastodon",
+        "t": "Mastodon",
         "H": "<cite>Mastodon</cite>"
       },
       "mul": {
-        "Ae": "en",
+        "te": "en",
         "Hf": "<cite {lang_attr('en')}>Mastodon</cite>"
       }
     },
@@ -162,11 +162,11 @@
   "threads": {
     "name": {
       "en": {
-        "A": "Threads",
+        "t": "Threads",
         "H": "<cite>Threads</cite>"
       },
       "mul": {
-        "Ae": "en",
+        "te": "en",
         "Hf": "<cite {lang_attr('en')}>Threads</cite>"
       }
     },
@@ -181,11 +181,11 @@
   "truth_social": {
     "name": {
       "en": {
-        "A": "Truth Social",
+        "t": "Truth Social",
         "H": "<cite>Truth Social</cite>"
       },
       "mul": {
-        "Ae": "en",
+        "te": "en",
         "Hf": "<cite {lang_attr('en')}>Truth Social</cite>"
       }
     },
@@ -200,11 +200,11 @@
   "gab": {
     "name": {
       "en": {
-        "A": "Gab",
+        "t": "Gab",
         "H": "<cite>Gab</cite>"
       },
       "mul": {
-        "Ae": "en",
+        "te": "en",
         "Hf": "<cite {lang_attr('en')}>Gab</cite>"
       }
     },
@@ -223,11 +223,11 @@
         "H": "<cite>ВКонтакте</cite>"
       },
       "ru-Latn": {
-        "A": "VKontakte",
+        "t": "VKontakte",
         "H": "<cite>VKontakte</cite>"
       },
       "mul": {
-        "A": "VK",
+        "t": "VK",
         "H": "<cite>VK</cite>"
       }
     },

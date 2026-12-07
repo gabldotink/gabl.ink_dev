@@ -19,7 +19,7 @@
       "t": "la mère de Joseph"
     },
     "eo": {
-      "A": "la patrino de Joseph"
+      "t": "la patrino de Joseph"
     }
   },
   "description": {
@@ -32,7 +32,7 @@
   },
   "tooltip": {
     "en": {
-      "A": "JoeRunner inherited having no nose from his dad"
+      "t": "JoeRunner inherited having no nose from his dad"
     }
   },
   "transcript": [
@@ -40,7 +40,7 @@
       "H": "meta/out_of_frame",
       "d": {
         "en": {
-          "A": "Joseph?"
+          "t": "Joseph?"
         },
         "fr": {
           "t": "Joseph\u202f?"
@@ -54,7 +54,7 @@
       "H": "meta/none",
       "d": {
         "en": {
-          "A": "JoeRunner looks over the back of the chair."
+          "t": "JoeRunner looks over the back of the chair."
         }
       }
     },
@@ -62,7 +62,7 @@
       "H": "meta/sound_effect",
       "d": {
         "en": {
-          "A": "?"
+          "t": "?"
         },
         "mul": {
           "e": "en"
@@ -81,7 +81,7 @@
       "H": "meta/woman",
       "d": {
         "en": {
-          "A": "What are you doing up so early?"
+          "t": "What are you doing up so early?"
         },
         "fr": {
           "t": "Que fais-tu debout si tôt\u202f?"
@@ -119,7 +119,7 @@
       "H": "meta/tooltip",
       "d": {
         "en": {
-          "A": "JoeRunner inherited having no nose from his dad"
+          "t": "JoeRunner inherited having no nose from his dad"
         }
       }
     }

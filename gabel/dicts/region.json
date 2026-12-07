@@ -2,32 +2,32 @@
   "US": {
     "name": {
       "en": {
-        "A": "United States"
+        "t": "United States"
       },
       "fr": {
         "t": "États‐Unis"
       },
       "es": {
-        "A": "Estados Unidos"
+        "t": "Estados Unidos"
       },
       "eo": {
-        "A": "Usono"
+        "t": "Usono"
       }
     }
   },
   "FR": {
     "name": {
       "fr": {
-        "A": "France"
+        "t": "France"
       },
       "en": {
         "e": "fr"
       },
       "es": {
-        "A": "Francia"
+        "t": "Francia"
       },
       "eo": {
-        "A": "Francio"
+        "t": "Francio"
       },
       "ja": {
         "t": "フランス"
@@ -39,20 +39,20 @@
         "e": "ja"
       },
       "ja-Latn": {
-        "A": "Furansu"
+        "t": "Furansu"
       }
     }
   },
   "GB": {
     "name": {
       "en": {
-        "A": "United Kingdom"
+        "t": "United Kingdom"
       },
       "fr": {
         "t": "Royaume‐Uni"
       },
       "es": {
-        "A": "Reino Unido"
+        "t": "Reino Unido"
       },
       "eo": {
         "t": "Unuiĝinta Reĝlando"
@@ -62,7 +62,7 @@
   "CA": {
     "name": {
       "fr": {
-        "A": "Canada"
+        "t": "Canada"
       },
       "en": {
         "e": "fr"
@@ -71,7 +71,7 @@
         "t": "Canadá"
       },
       "eo": {
-        "A": "Kanado"
+        "t": "Kanado"
       },
       "ja": {
         "t": "カナダ"
@@ -83,14 +83,14 @@
         "e": "ja"
       },
       "ja-Latn": {
-        "A": "Kanada"
+        "t": "Kanada"
       }
     }
   },
   "PT": {
     "name": {
       "pt": {
-        "A": "Portugal"
+        "t": "Portugal"
       },
       "en": {
         "e": "pt"
@@ -111,7 +111,7 @@
         "e": "ja"
       },
       "ja-Latn": {
-        "A": "Porutogaru"
+        "t": "Porutogaru"
       }
     }
   },
@@ -121,13 +121,13 @@
         "t": "América Latina y el Caribe"
       },
       "en": {
-        "A": "Latin America and the Caribbean"
+        "t": "Latin America and the Caribbean"
       },
       "fr": {
         "t": "Amérique latine et Caraïbes"
       },
       "eo": {
-        "A": "Latinameriko kaj la Karibio"
+        "t": "Latinameriko kaj la Karibio"
       }
     }
   },
@@ -140,13 +140,13 @@
         "t": "Rossíja"
       },
       "en": {
-        "A": "Russia"
+        "t": "Russia"
       },
       "fr": {
-        "A": "Russie"
+        "t": "Russie"
       },
       "eo": {
-        "A": "Rusio"
+        "t": "Rusio"
       }
     }
   },
@@ -171,10 +171,10 @@
         "t": "Chūgoku"
       },
       "en": {
-        "A": "China"
+        "t": "China"
       },
       "fr": {
-        "A": "Chine"
+        "t": "Chine"
       },
       "eo": {
         "t": "Ĉinio"
@@ -196,26 +196,26 @@
         "e": "ja-Hira"
       },
       "ja-Latn": {
-        "A": "Nihon"
+        "t": "Nihon"
       },
       "en": {
-        "A": "Japan"
+        "t": "Japan"
       },
       "fr": {
-        "A": "Japon"
+        "t": "Japon"
       },
       "eo": {
-        "A": "Japanio"
+        "t": "Japanio"
       }
     }
   },
   "BR": {
     "name": {
       "pt": {
-        "A": "Brasil"
+        "t": "Brasil"
       },
       "en": {
-        "A": "Brazil"
+        "t": "Brazil"
       },
       "fr": {
         "t": "Brésil"
@@ -233,30 +233,30 @@
         "e": "ja"
       },
       "ja-Latn-hepburn": {
-        "A": "Burajiru"
+        "t": "Burajiru"
       }
     }
   },
   "001": {
     "name": {
       "en": {
-        "A": "world"
+        "t": "world"
       },
       "fr": {
-        "A": "monde"
+        "t": "monde"
       },
       "es": {
-        "A": "mundo"
+        "t": "mundo"
       }
     }
   },
   "AU": {
     "name": {
       "en": {
-        "A": "Australia"
+        "t": "Australia"
       },
       "fr": {
-        "A": "Australie"
+        "t": "Australie"
       },
       "eo": {
         "t": "Aŭstralio"

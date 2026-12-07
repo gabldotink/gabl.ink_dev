@@ -14,7 +14,7 @@
   ],
   "title": {
     "en": {
-      "A": "alarm clock"
+      "t": "alarm clock"
     },
     "fr": {
       "t": "réveil"
@@ -25,10 +25,10 @@
   },
   "description": {
     "en": {
-      "A": "JoeRunner wakes up."
+      "t": "JoeRunner wakes up."
     },
     "fr": {
-      "A": "JoeRunner se reveille."
+      "t": "JoeRunner se reveille."
     }
   },
   "transcript": [
@@ -47,7 +47,7 @@
       "H": "meta/boy",
       "d": {
         "en": {
-          "A": "I really need to get a new snooze button."
+          "t": "I really need to get a new snooze button."
         },
         "fr": {
           "t": "J’ai vraiment besoin d’un nouveau bouton snooze."
@@ -90,7 +90,7 @@
               "t": "Obviously, I’m not much of an animator. Oh well. At least it gets the point across."
             },
             "fr": {
-              "A": "Clairement, je ne suis pas vraiment un animateur. Tant pis. Du moins, il fais passer le message."
+              "t": "Clairement, je ne suis pas vraiment un animateur. Tant pis. Du moins, il fais passer le message."
             }
           }
         },

@@ -90,10 +90,10 @@
       "H": "meta/sound_effect",
       "d": {
         "en": {
-          "A": "Beep, beep, beep"
+          "t": "Beep, beep, beep"
         },
         "fr": {
-          "A": "Bip, bip, bip"
+          "t": "Bip, bip, bip"
         }
       }
     },

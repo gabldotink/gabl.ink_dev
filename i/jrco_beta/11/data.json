@@ -12,7 +12,7 @@
   ],
   "title": {
     "en": {
-      "A": "entrance"
+      "t": "entrance"
     },
     "fr": {
       "t": "entrée"
@@ -20,10 +20,10 @@
   },
   "description": {
     "en": {
-      "A": "JoeRunner and T.T. see the new kid in class."
+      "t": "JoeRunner and T.T. see the new kid in class."
     },
     "fr": {
-      "A": "JoeRunner et T.T. voient la petite nouvelle en classe."
+      "t": "JoeRunner et T.T. voient la petite nouvelle en classe."
     }
   },
   "transcript": [
@@ -47,7 +47,7 @@
       "H": "meta/none",
       "d": {
         "en": {
-          "A": "JoeRunner and T.T. go to their seats next to each other. T.T. points backward."
+          "t": "JoeRunner and T.T. go to their seats next to each other. T.T. points backward."
         }
       }
     },
@@ -55,7 +55,7 @@
       "H": "jrco_beta/t_t",
       "d": {
         "en": {
-          "A": "Oh, hey, I think the new kid is back there."
+          "t": "Oh, hey, I think the new kid is back there."
         }
       }
     },
@@ -98,7 +98,7 @@
       "H": "meta/none",
       "d": {
         "en": {
-          "A": "JoeRunner starts getting out of his seat."
+          "t": "JoeRunner starts getting out of his seat."
         }
       }
     },
@@ -130,13 +130,13 @@
       "H": "meta/sound_effect",
       "d": {
         "en": {
-          "A": "Brrrrrring!"
+          "t": "Brrrrrring!"
         },
         "fr": {
           "t": "Drrrrrring\u202f!"
         },
         "fr-CA": {
-          "A": "Drrrrrring!"
+          "t": "Drrrrrring!"
         }
       }
     },
@@ -144,7 +144,7 @@
       "H": "meta/none",
       "d": {
         "en": {
-          "A": "JoeRunner and T.T. look back, a little disappointed."
+          "t": "JoeRunner and T.T. look back, a little disappointed."
         }
       }
     },

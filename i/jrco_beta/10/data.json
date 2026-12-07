@@ -13,10 +13,10 @@
   ],
   "title": {
     "en": {
-      "A": "new kid"
+      "t": "new kid"
     },
     "fr": {
-      "A": "petite nouvelle"
+      "t": "petite nouvelle"
     }
   },
   "description": {
@@ -29,7 +29,7 @@
       "H": "meta/none",
       "d": {
         "en": {
-          "A": "JoeRunner, T.T., and Harry are sitting at a table. JoeRunner looks up from a book as Harry speaks, pointing at JoeRunner and T.T."
+          "t": "JoeRunner, T.T., and Harry are sitting at a table. JoeRunner looks up from a book as Harry speaks, pointing at JoeRunner and T.T."
         }
       }
     },
@@ -37,7 +37,7 @@
       "H": "jrco_beta/harry_mahan",
       "d": {
         "en": {
-          "A": "Oh, hey, I heard from my father that your class is getting a new kid."
+          "t": "Oh, hey, I heard from my father that your class is getting a new kid."
         },
         "fr": {
           "t": "Oh, hé, j’ai entendu de mon père que votre classe obté une petite nouvelle."
@@ -116,7 +116,7 @@
         {
           "p": {
             "en": {
-              "A": "JoeRunner gets to be in the thumbnail for his own comic again."
+              "t": "JoeRunner gets to be in the thumbnail for his own comic again."
             }
           }
         },

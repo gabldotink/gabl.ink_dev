@@ -13,7 +13,7 @@
   ],
   "title": {
     "en": {
-      "A": "Magna Carta",
+      "t": "Magna Carta",
       "H": "<cite>Magna Carta</cite>"
     },
     "fr": {
@@ -22,10 +22,10 @@
   },
   "description": {
     "en": {
-      "A": "JoeRunner finishes an essay."
+      "t": "JoeRunner finishes an essay."
     },
     "fr": {
-      "A": "JoeRunner finit un essai."
+      "t": "JoeRunner finit un essai."
     }
   },
   "tooltip": {
@@ -55,7 +55,7 @@
       "H": "meta/none",
       "d": {
         "en": {
-          "A": "A box appears on the screen."
+          "t": "A box appears on the screen."
         },
         "fr": {
           "t": "Une fenêtre apparaît sur l’écran."
@@ -77,7 +77,7 @@
       "H": "meta/none",
       "d": {
         "en": {
-          "A": "The cursor selects the Submit button."
+          "t": "The cursor selects the Submit button."
         },
         "fr": {
           "t": "Le curseur sélectionne le bouton Rendre."
@@ -88,7 +88,7 @@
       "H": "meta/sound_effect",
       "d": {
         "en": {
-          "A": "Click!"
+          "t": "Click!"
         },
         "fr": {
           "t": "Clic\u202f!"
@@ -99,7 +99,7 @@
       "H": "meta/none",
       "d": {
         "en": {
-          "A": "JoeRunner leans back in his chair. He speaks in all capitals."
+          "t": "JoeRunner leans back in his chair. He speaks in all capitals."
         },
         "fr": {
           "t": "JoeRunner se penche en arrière dans sa chaise. Il parle dans toutes les capitales."

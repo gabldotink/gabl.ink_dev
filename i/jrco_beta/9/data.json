@@ -13,7 +13,7 @@
   ],
   "title": {
     "en": {
-      "A": "Harry"
+      "t": "Harry"
     },
     "mul": {
       "e": "en"
@@ -21,10 +21,10 @@
   },
   "description": {
     "en": {
-      "A": "JoeRunner, T.T., and Harry play an online game."
+      "t": "JoeRunner, T.T., and Harry play an online game."
     },
     "fr": {
-      "A": "JoeRunner, T.T. et Harry jouent un jeu en ligne."
+      "t": "JoeRunner, T.T. et Harry jouent un jeu en ligne."
     }
   },
   "transcript": [
@@ -75,7 +75,7 @@
       "H": "meta/none",
       "d": {
         "en": {
-          "A": "JoeRunner and T.T. are sitting next to each other at computers. JoeRunner looks very confident."
+          "t": "JoeRunner and T.T. are sitting next to each other at computers. JoeRunner looks very confident."
         }
       }
     },
@@ -95,7 +95,7 @@
       "H": "meta/none",
       "d": {
         "en": {
-          "A": "JoeRunner is imagining his ship blowing up another, while his duck avatar gives a thumbs up."
+          "t": "JoeRunner is imagining his ship blowing up another, while his duck avatar gives a thumbs up."
         }
       }
     },
@@ -141,7 +141,7 @@
       "H": "meta/none",
       "d": {
         "en": {
-          "A": "T.T. raises his hand and gets an annoyed look."
+          "t": "T.T. raises his hand and gets an annoyed look."
         }
       }
     },
@@ -177,7 +177,7 @@
       "H": "meta/none",
       "d": {
         "en": {
-          "A": "A boy on another computer with long black hair and an unbuttoned polo shirt has a smug look on his face. He speaks in a textured font."
+          "t": "A boy on another computer with long black hair and an unbuttoned polo shirt has a smug look on his face. He speaks in a textured font."
         }
       }
     },
@@ -185,7 +185,7 @@
       "H": "meta/boy",
       "d": {
         "en": {
-          "A": "Ah, guilty as charged. It is just so funny when you guys rage."
+          "t": "Ah, guilty as charged. It is just so funny when you guys rage."
         }
       }
     },
@@ -224,7 +224,7 @@
       "H": "meta/none",
       "d": {
         "en": {
-          "A": "T.T. and Harry dap each other up."
+          "t": "T.T. and Harry dap each other up."
         }
       }
     },
@@ -232,7 +232,7 @@
       "H": "jrco_beta/harry_mahan",
       "d": {
         "en": {
-          "A": "But, my friends, it was quite an honorable battle."
+          "t": "But, my friends, it was quite an honorable battle."
         }
       }
     },

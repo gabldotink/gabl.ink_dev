@@ -13,7 +13,7 @@
   ],
   "title": {
     "en": {
-      "A": "next year"
+      "t": "next year"
     },
     "fr": {
       "t": "l’année prochaine"
@@ -26,7 +26,7 @@
   },
   "tooltip": {
     "en": {
-      "A": "you can really hear that semicolon"
+      "t": "you can really hear that semicolon"
     },
     "fr": {
       "comment": "I think I’ll use _vous_ for posts and _tu_ for stuff like this",
@@ -38,7 +38,7 @@
       "H": "meta/none",
       "d": {
         "en": {
-          "A": "JoeRunner and Eden are in the kitchen now."
+          "t": "JoeRunner and Eden are in the kitchen now."
         }
       }
     },
@@ -46,7 +46,7 @@
       "H": "jrco_beta/joerunner",
       "d": {
         "en": {
-          "A": "I was just finishing up the last essay of the year."
+          "t": "I was just finishing up the last essay of the year."
         }
       }
     },
@@ -54,7 +54,7 @@
       "H": "jrco_beta/eden_runner",
       "d": {
         "en": {
-          "A": "Oh, hey, the last one?"
+          "t": "Oh, hey, the last one?"
         },
         "fr": {
           "t": "Oh, hé, le dernier\u202f?"
@@ -73,7 +73,7 @@
       "H": "jrco_beta/eden_runner",
       "d": {
         "en": {
-          "A": "Ooooh, next year! Middle school!"
+          "t": "Ooooh, next year! Middle school!"
         },
         "fr": {
           "t": "Ooooh, l’année prochaine\u202f! Le collège\u202f!"
@@ -133,7 +133,7 @@
       "H": "meta/tooltip",
       "d": {
         "en": {
-          "A": "you can really hear that semicolon"
+          "t": "you can really hear that semicolon"
         },
         "fr": {
           "t": "tu peux vraiment entendre ce point‐virgule"
@@ -163,7 +163,7 @@
         {
           "p": {
             "en": {
-              "A": "Alright, lotta stuff to say on this one."
+              "t": "Alright, lotta stuff to say on this one."
             }
           }
         },
