@@ -733,6 +733,28 @@ def id_parent(id_i: str) -> str | None:
         return None
 
 
+def italic(string: str, attrs: list[str] | None = None, fform: str | None = None) -> str:
+    if fform is None:
+        fform = form
+
+    r: list[str] = []
+
+    if fform in {"A", "t"}:
+        return string
+    if fform in {"H", "X"}:
+        r: list[str] = ["<i"]
+        if attrs:
+            a: str
+            for a in attrs:
+                r.append(f" {a}")
+        r.append(f">{string}</i>")
+        return "".join(r)
+    elif fform == "X":
+        return f"\\textit{{{string}}}"
+    elif fform == "T":
+        return f"{{\\it {string}}}"
+
+
 def lang_attr(tag: str | Lang, fform: Literal["H", "X"] | None = None, flang: Lang | None = None) -> str:
     if flang is None:
         flang = lang
@@ -745,9 +767,9 @@ def lang_attr(tag: str | Lang, fform: Literal["H", "X"] | None = None, flang: La
         raise ValueError("Format must be H or X")
 
     if fform == "H":
-        return f" lang={tag}{f" dir{attr(tag.dir())}" if tag.dir() != lang.dir() else ""}"
+        return f"lang={tag}{f" dir{attr(tag.dir())}" if tag.dir() != lang.dir() else ""}"
     elif fform == "X":
-        return f' lang="{tag}" xml:lang="{tag}"{f' dir="{tag.dir()}"' if tag.dir() != lang.dir() else ""}'
+        return f'lang="{tag}" xml:lang="{tag}"{f' dir="{tag.dir()}"' if tag.dir() != lang.dir() else ""}'
 
 
 def language_list_entry(l: Lang) -> str:
@@ -872,6 +894,10 @@ def resolve_i(to_resolve: str) -> str:
         return t.resolve(strict=True).relative_to(INDEX).as_posix()
     else:
         return Path(INDEX/t).resolve(strict=True).as_posix()
+
+
+def ruby() -> str:
+    pass
 
 
 US_SPELLERS: set[LiteralString] = {"FM", "LR", "MH", "PH", "PW", "US"}
@@ -1078,7 +1104,7 @@ if __name__ == "__main__":
                         f"<html "
                         f"dir{attr(lang.dir())} "
                         f"itemscope{attr("")} "
-                        f"itemtype{attr("https://schema.org/WebPage")}"
+                        f"itemtype{attr("https://schema.org/WebPage")} "
                         f"{lang_attr(f"{lang}")} "
                         f"prefix=\"og: https://ogp.me/ns#\""
                         f"{' xmlns="http://www.w3.org/1999/xhtml"' if form == "X" else ""}"

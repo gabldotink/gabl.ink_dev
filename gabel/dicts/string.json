@@ -57,10 +57,10 @@
   },
   "no_title": {
     "en": {
-      "H": "<i>No title</i>"
+      "Af": "{italic('No title')}"
     },
     "fr": {
-      "H": "<i>Sans titre</i>"
+      "Af": "{italic('Sans titre')}"
     }
   },
   "transcript_name": {
