@@ -655,6 +655,94 @@ def get_l(key, fform: Literal["H", "i", "L", "T", "t", "X"] | None = None, flang
                 return get_l(key, "X", Lang.get(to_check["e"]), fargs)
 
 
+def head(fform: str | None = None, flang: Lang | None = None) -> str:
+    if fform is None:
+        fform = form
+    if flang is None:
+        flang = lang
+
+    r: list[str] = []
+
+    if fform in {"H", "X"}:
+        r = [
+            f"<!DOCTYPE html>"
+            f"<html "
+            f"dir{attr(flang.dir())} "
+            f"itemscope{attr("")} "
+            f"itemtype{attr("https://schema.org/WebPage")} "
+            f"{lang_attr(f"{flang}")} "
+            f"prefix=\"og: https://ogp.me/ns#\""
+            f"{' xmlns="http://www.w3.org/1999/xhtml"' if fform == "X" else ""}"
+            ">"
+
+            f"{"<head>" if fform == "X" else ""}"
+
+            f"<meta charset{attr("utf-8")}{close()}"
+            f'<meta content=\"width=device-width\" name{attr("viewport")}{close()}'
+
+            f"<title>{get_l(ddict["string"]["html_title"], fargs=[get_l(data[i]["title"], "t")])}</title>"
+        ]
+
+        if data[i].get("copyright", {}).get("license"):
+            r.append("\n<!-- SPDX-License-Identifier: ")
+            spdx_license_count: int = len(data[i]["copyright"]["license"])
+            spdx_license_num: int = 1
+            for license in data[i]["copyright"]["license"]:
+                r.append(ddict["license"][license]["spdx"])
+                if spdx_license_num < spdx_license_count:
+                    r.append(" OR ")
+                    spdx_license_num += 1
+            r.append(" -->\n")
+
+        r.append(
+            f"<meta content{attr(get_l(data[i]["description"], "t"))} name{attr("description")}{close()}"
+
+            f"<meta content{attr("index,follow")} name{attr("robots")}{close()}"
+
+            f"<link href{attr(f"{canonical}")} hreflang{attr(f"{flang}")} rel{attr("canonical")} type{attr("text/html")}{close()}"
+
+            # TODO: `if type != comic_page` (sh:349)
+
+            f"<link href{attr(f"{styles}/mul.css")} hreflang{attr("zxx")} rel{attr("stylesheet")}{close()}"
+            f"<link href{attr(f"{styles}/{flang.l}.css")} hreflang{attr("zxx")} rel{attr("stylesheet")}{close()}"
+            f"{
+            f"<link href{attr(f"{styles}/{data[i]["type"]}.css")} hreflang{attr("zxx")} rel{attr("stylesheet")}{close()}"
+                if Path(GABEL/"styles"/f"{data[i]["type"]}.css").is_file()
+            else
+                ""
+            }"
+
+            f"<link href{attr(get_l(ddict["license"][data[i]["copyright"]["license"][0]]["url"], "i"))} rel{attr("external license")}{close()}"
+        )
+
+        # TODO: Prefetches (starting at sh:420)
+
+        for o, c, f in (
+            ("description", get_l(data[i]["description"], "t"), None),
+            ("image", f"{canonical}image.png", Path(INDEX)/i/f"{flang}".lower()/"image.png"),
+            ("locale", f"{flang.l}_{flang.t}", None),
+            ("site_name", "gabl.ink", None),
+            ("title", get_l(data[i]["title"], "t"), None),
+            ("type", "article", None),
+            ("url", canonical, None),
+            ("video", f"{canonical}video.webm", Path(INDEX)/i/f"{flang}".lower()/"video.webm")
+        ):
+            if f:
+                if not f.is_file():
+                    continue
+            r.append(f"<meta content{attr(c)} property{attr(f"og:{o}")}{close()}")
+
+        r.append(
+            f"<script type{attr("application/ld+json")}>"
+            f"{text_to_html(Path(INDEX/i/f"{flang}".lower()/"index.jsonld").read_text(encoding="utf-8").removesuffix("\n"))}"
+            "</script>"
+
+            f"{"</head>" if fform == "X" else ""}"
+        )
+
+    return "".join(r)
+
+
 def id_base(id_i: str) -> str:
     """Returns the base part of an ID.
 
@@ -1053,82 +1141,10 @@ if __name__ == "__main__":
                     else:
                         styles = "/gabel/styles"
 
-                    F: list[str] = [
-                        f"<!DOCTYPE html>"
-                        f"<html "
-                        f"dir{attr(lang.dir())} "
-                        f"itemscope{attr("")} "
-                        f"itemtype{attr("https://schema.org/WebPage")} "
-                        f"{lang_attr(f"{lang}")} "
-                        f"prefix=\"og: https://ogp.me/ns#\""
-                        f"{' xmlns="http://www.w3.org/1999/xhtml"' if form == "X" else ""}"
-                        ">"
-                    ]
-
                     F.append(
-                        f"{"<head>" if form == "X" else ""}"
+                        f"{head()}"
 
-                        f"<meta charset{attr("utf-8")}{close()}"
-                        f'<meta content=\"width=device-width\" name{attr("viewport")}{close()}'
-
-                        f"<title>{get_l(ddict["string"]["html_title"], fargs=[get_l(data[i]["title"], "t")])}</title>"
-                    )
-
-                    if data[i].get("copyright", {}).get("license"):
-                        F.append("\n<!-- SPDX-License-Identifier: ")
-                        spdx_license_count: int = len(data[i]["copyright"]["license"])
-                        spdx_license_num: int = 1
-                        for license in data[i]["copyright"]["license"]:
-                            F.append(ddict["license"][license]["spdx"])
-                            if spdx_license_num < spdx_license_count:
-                                F.append(" OR ")
-                                spdx_license_num += 1
-                        F.append(" -->\n")
-
-                    F.append(
-                        f"<meta content{attr(get_l(data[i]["description"], "t"))} name{attr("description")}{close()}"
-
-                        f"<meta content{attr("index,follow")} name{attr("robots")}{close()}"
-
-                        f"<link href{attr(f"{canonical}")} hreflang{attr(f"{lang}")} rel{attr("canonical")} type{attr("text/html")}{close()}"
-
-                        # TODO: `if type != comic_page` (sh:349)
-
-                        f"<link href{attr(f"{styles}/mul.css")} hreflang{attr("zxx")} rel{attr("stylesheet")}{close()}"
-                        f"<link href{attr(f"{styles}/{lang.l}.css")} hreflang{attr("zxx")} rel{attr("stylesheet")}{close()}"
-                        f"{
-                        f"<link href{attr(f"{styles}/{data[i]["type"]}.css")} hreflang{attr("zxx")} rel{attr("stylesheet")}{close()}"
-                            if Path(GABEL/"styles"/f"{data[i]["type"]}.css").is_file()
-                        else
-                            ""
-                        }"
-
-                        f"<link href{attr(get_l(ddict["license"][data[i]["copyright"]["license"][0]]["url"], "i"))} rel{attr("external license")}{close()}"
-                    )
-
-                    # TODO: Prefetches (starting at sh:420)
-
-                    for o, c, f in (
-                        ("description", get_l(data[i]["description"], "t"), None),
-                        ("image", f"{canonical}image.png", Path(INDEX)/i/f"{lang}".lower()/"image.png"),
-                        ("locale", f"{lang.l}_{lang.t}", None),
-                        ("site_name", "gabl.ink", None),
-                        ("title", get_l(data[i]["title"], "t"), None),
-                        ("type", "article", None),
-                        ("url", canonical, None),
-                        ("video", f"{canonical}video.webm", Path(INDEX)/i/f"{lang}".lower()/"video.webm")
-                    ):
-                        if f:
-                            if not f.is_file():
-                                continue
-                        F.append(f"<meta content{attr(c)} property{attr(f"og:{o}")}{close()}")
-
-                    F.append(
-                        f"<script type{attr("application/ld+json")}>"
-                        f"{text_to_html(Path(INDEX/i/f"{lang}".lower()/"index.jsonld").read_text(encoding="utf-8").removesuffix("\n"))}"
-                        "</script>"
-
-                        f"{"</head><body>" if form == "X" else ""}"
+                        f"{"<body>" if form == "X" else ""}"
 
                         "<header>"
                         f"<a href{attr("https://gabl.ink/")} id{attr("gabldotink_logo")}>gabl.ink</a>"
