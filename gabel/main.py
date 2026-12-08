@@ -14,6 +14,14 @@ from typing import Literal, LiteralString
 __author__ = "gabl.ink"
 __version__ = "0"
 
+SCRIPT: Path = Path(__file__).resolve(strict=True)
+GABEL: Path = SCRIPT.parent.resolve(strict=True)
+ROOT: Path = GABEL.parent.resolve(strict=True)
+DICTS: Path = Path(GABEL/"dicts").resolve(strict=True)
+INDEX: Path = Path(GABEL/".."/"i").resolve(strict=True)
+
+type Format = Literal["H", "i", "L", "T", "t", "X"]
+type HtmlFormat = Literal["H", "X"]
 
 class Date:
     """Replacement for ``datetime.date`` and ``datetime.datetime``.
@@ -127,53 +135,60 @@ class Date:
 
         ad: bool
 
-        if d.y > 0 and d.y < 1000:
+        if d.y is not None and d.y > 0 and d.y < 1000:
             ad = True
         else:
             ad = False
 
         if flang.l == "en":
-            if flang.t == "US":
-                r.append(
-                    f"{get_l(ddict["month"]["months"][d.m-1]["name"])}"
-                    f"\xa0{d.d}, "
-                )
-            elif flang.t == "GB":
-                r.append(
-                    f"{d.d}\xa0"
-                    f"{get_l(ddict["month"]["months"][d.m-1]["name"])}"
-                    " "
-                )
+            if d.m is not None:
+                if flang.t == "US":
+                    r.append(
+                        f"{get_l(ddict["month"]["months"][d.m-1]["name"])}"
+                        f"{f"\xa0{d.d}," if d.d is not None else ""}"
+                        " "
+                    )
+                elif flang.t == "GB":
+                    r.append(
+                        f"{f"{d.d}\xa0" if d.d is not None else ""}"
+                        f"{get_l(ddict["month"]["months"][d.m-1]["name"])}"
+                        " "
+                    )
             if ad:
                 r.append("AD\xa0")
             r.append(f"{d.y}")
         elif flang.l == "fr":
-            if d.d == 1:
-                r.append("1er")
-            else:
-                r.append(f"{d.d}")
-            r.append(
-                "\xa0"
-                f"{get_l(ddict["month"]["months"][d.m-1]["name"])}"
-            )
-            if ad:
-                r.append(f"{d.y}\xa0ap.\xa0J.‑C.")
-            r.append(f" {d.y}")
-        elif flang.l == "es":
-            r.append(
-                f"{d.d}\xa0de\xa0"
-                f"{get_l(ddict["month"]["months"][d.m-1]["name"])}"
-                " de "
-            )
-            if ad:
-                r.append(f"{d.y}\xa0d.\xa0C.")
+            if d.m is not None:
+                if d.d == 1:
+                    r.append("1er\xa0")
+                elif d.d is not None:
+                    r.append(f"{d.d}\xa0")
+                r.append(
+                    f"{get_l(ddict["month"]["months"][d.m-1]["name"])} "
+                )
             r.append(f"{d.y}")
+            if ad:
+                r.append(f"\xa0ap.\xa0J.‑C.")
+        elif flang.l == "es":
+            if d.m is not None:
+                r.append(
+                    f"{f"{d.d}\xa0de\xa0" if d.d is not None else ""}"
+                    f"{get_l(ddict["month"]["months"][d.m-1]["name"])}"
+                    " de "
+                )
+            r.append(f"{d.y}")
+            if ad:
+                r.append(f"\xa0d.\xa0C.")
         elif flang.l in {"ja", "ko", "zh"}:
             r.append(
                 f"{d.y}{get_l(ddict["string"]["say_date_cjk_year"])}"
-                f"{d.m}{get_l(ddict["string"]["say_date_cjk_month"])}"
-                f"{d.d}{get_l(ddict["string"]["say_date_cjk_day"])}"
             )
+            # TODO: Korean will have extra space if no month/day
+            if d.m is not None:
+                r.append(
+                    f"{d.m}{get_l(ddict["string"]["say_date_cjk_month"])}"
+                    f"{f"{d.d}{get_l(ddict["string"]["say_date_cjk_day"])}" if d.d is not None else ""}"
+                )
 
         r.append("</time>")
 
@@ -347,7 +362,7 @@ class Lang:
         return "".join(r)
 
     @staticmethod
-    def say(to_say: "Lang", fform: str | None = None, flang: "Lang | None" = None) -> str:
+    def say(to_say: "Lang", fform: Format | None = None, flang: "Lang | None" = None) -> str:
         """Returns a formatted language name and region."""
         if fform is None:
             fform = form
@@ -359,19 +374,17 @@ class Lang:
             return f"{to_sentence_case(get_l(ddict["lang"][to_say.l]["name"], fform, flang), flang)} ({get_l(ddict["region"][f"{to_say.t}"]["name"], fform, flang)})"
 
 
-def amp(fform: Literal["H", "X"] | None = None) -> str:
+def amp(fform: Format | None = None) -> str:
     if fform is None:
         fform = form
 
-    if fform == "H":
-        return "&"
-    elif fform == "X":
+    if fform == "X":
         return "&amp;"
     else:
-        return ValueError("H or X only")
+        return "&"
 
 
-def attr(string: str, fform: Literal["H", "X"] | None = None) -> str:
+def attr(string: str, fform: HtmlFormat | None = None) -> str:
     """Takes a plain text string as input and returns the HTML
     component that comes right after the attribute name. Returns an
     empty string if the input is empty. Returns the equals sign,
@@ -445,7 +458,7 @@ def attr(string: str, fform: Literal["H", "X"] | None = None) -> str:
         return f"={string}"
 
 
-def close(tag: str | None = None, fform: Literal["H", "X"] | None = None):
+def close(tag: str | None = None, fform: HtmlFormat | None = None):
     if fform is None:
         fform = form
     if tag is None:
@@ -494,7 +507,7 @@ def get_i(i_item_file: Path) -> str:
 FORMATS: set[LiteralString] = {"H", "i", "L", "T", "t", "X"}
 
 
-def get_l(key, fform: Literal["H", "i", "L", "T", "t", "X"] | None = None, flang: Lang | str | None = None, fargs: list | None = None) -> str:
+def get_l(key, fform: Format | None = None, flang: Lang | str | None = None, fargs: list | None = None) -> str:
     if fform is None:
         fform = form
     if flang is None:
@@ -655,7 +668,7 @@ def get_l(key, fform: Literal["H", "i", "L", "T", "t", "X"] | None = None, flang
                 return get_l(key, "X", Lang.get(to_check["e"]), fargs)
 
 
-def head(fform: str | None = None, flang: Lang | None = None) -> str:
+def head(fform: Format | None = None, flang: Lang | None = None) -> str:
     if fform is None:
         fform = form
     if flang is None:
@@ -775,7 +788,7 @@ def id_parent(id_i: str) -> str | None:
         return None
 
 
-def italic(string: str, attrs: list[str] | None = None, fform: str | None = None) -> str:
+def italic(string: str, attrs: list[str] | None = None, fform: Format | None = None) -> str:
     if fform is None:
         fform = form
 
@@ -784,7 +797,7 @@ def italic(string: str, attrs: list[str] | None = None, fform: str | None = None
     if fform == "t":
         return string
     if fform in {"H", "X"}:
-        r: list[str] = ["<i"]
+        r = ["<i"]
         if attrs:
             a: str
             for a in attrs:
@@ -797,7 +810,7 @@ def italic(string: str, attrs: list[str] | None = None, fform: str | None = None
         return f"{{\\it {string}}}"
 
 
-def lang_attr(tag: str | Lang, fform: Literal["H", "X"] | None = None, flang: Lang | None = None) -> str:
+def lang_attr(tag: str | Lang, fform: HtmlFormat | None = None, flang: Lang | None = None) -> str:
     if flang is None:
         flang = lang
     if fform is None:
@@ -986,7 +999,7 @@ def spellvar(string: str, flang: Lang | None = None) -> str:
                 return string
 
 
-def text_to_html(string: str, fform: Literal["H", "X"] | None = None) -> str:
+def text_to_html(string: str, fform: HtmlFormat | None = None) -> str:
     if fform is None:
         fform = form
 
@@ -1073,12 +1086,6 @@ def to_sentence_case(string: str, flang: Lang | None = None) -> str:
 #            if not unicodedata.is_normalized("NFC",value):
 #                raise SystemExit("String not normalized in NFC")
 
-
-SCRIPT: Path = Path(__file__).resolve(strict=True)
-GABEL: Path = SCRIPT.parent.resolve(strict=True)
-ROOT: Path = GABEL.parent.resolve(strict=True)
-DICTS: Path = Path(GABEL/"dicts").resolve(strict=True)
-INDEX: Path = Path(GABEL/".."/"i").resolve(strict=True)
 
 data: dict = {}
 
