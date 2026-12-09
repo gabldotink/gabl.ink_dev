@@ -106,10 +106,10 @@
         {
           "p": {
             "en": {
-              "H": "<i>Published at <cite>comics.gabl.ink</cite></i>"
+              "Hf": "<span class{attr('i')}>Published at <cite>comics.gabl.ink</cite></span>"
             },
             "fr": {
-              "H": "<i>Publiée en anglais sur <cite>comics.gabl.ink</cite></i>"
+              "Hf": "<span class{attr('i')}>Publiée en anglais sur <cite>comics.gabl.ink</cite></span>"
             }
           }
         },
