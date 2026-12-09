@@ -1147,8 +1147,8 @@ if __name__ == "__main__":
                             styles = "".join(styles)
                     else:
                         styles = "/gabel/styles"
-
-                    F.append(
+                    
+                    F: list[str] = [
                         f"{head()}"
 
                         f"{"<body>" if form == "X" else ""}"
@@ -1158,8 +1158,8 @@ if __name__ == "__main__":
 
                         f"<details id{attr("L")}>"
                         f"<summary>{get_l(ddict["string"]["language_list"])}</summary>"
-                        f"<ul>"
-                    )
+                        "<ul>"
+                    ]
                     for l in sorted(data[i]["langs"]):
                         l: Lang = Lang.get(l)
                         F.append(language_list_entry(l))
@@ -1204,7 +1204,7 @@ if __name__ == "__main__":
                             F.append(f" title{attr(get_l(data[i].get("tooltip", {}), "t"))}")
                         F.append(
                             ">"
-                            f"<img "
+                            "<img "
                             f"alt{attr(get_l(ddict["string"]["see_transcript"]))} "
                             # Validator.nu is not up to date with `fetchpriority`(?)
                             # fetchpriority{attr("high")}
