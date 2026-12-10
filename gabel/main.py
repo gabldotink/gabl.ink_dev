@@ -458,6 +458,54 @@ def attr(string: str, fform: HtmlFormat | None = None) -> str:
         return f"={string}"
 
 
+#                                   # Major, minor, plain
+#def cite(string: str, work: Literal["M", "m", "p"] | None = #None, attrs: list[str] | None = None, fform: Format | None = #None, flang: Lang | str | None = None) -> str:
+#    if fform is None:
+#        fform = form
+#    if flang is None:
+#        flang = lang
+#    else:
+#        flang = Lang.get(flang)
+#
+#    if not work:
+#        work = "p"
+#
+#    if work not in {"M", "m", "p"}:
+#        raise ValueError("Invalid work type given")
+#
+#    r: list[str] = []
+#
+#    if work == "p":
+#        if fform in {"H", "X"}:
+#            return f"<cite>{string}</cite>"
+#        else:
+#            return string
+#    elif work == "M":
+#        if flang.l in {"en", "fr"}:
+#            if fform in {"H", "X"}:
+#                r.append(f"<cite class{attr("i")}")
+#                if attrs and "".join(attrs):
+#                    r.append(" ".join(attrs))
+#                r.append(f">{string}</cite>")
+#            elif fform in {"T", "L"}:
+#                return italic(string, attrs, fform)
+#        if fform == "t":
+#            if flang.l == "en":
+#                return f"“{string}”"
+#            elif flang.l == "fr":
+#                return f"«\u202f{string}\u202f»"
+#    elif work == "m":
+#        if flang.l == "en":
+#            if flang.r == "US":
+#                r.append("“")
+#            elif flang.r == "GB":
+#                r.append("‘")
+#            if fform in {"H", "X"}:
+#                
+#
+#    return "".join(r)
+
+
 def close(tag: str | None = None, fform: HtmlFormat | None = None):
     if fform is None:
         fform = form
@@ -798,7 +846,7 @@ def italic(string: str, attrs: list[str] | None = None, fform: Format | None = N
         return string
     if fform in {"H", "X"}:
         r = ["<i"]
-        if attrs:
+        if attrs and "".join(attrs):
             a: str
             for a in attrs:
                 r.append(f" {a}")
