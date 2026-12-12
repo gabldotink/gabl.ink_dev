@@ -999,8 +999,38 @@ def resolve_i(to_resolve: str) -> str:
         return Path(INDEX/t).resolve(strict=True).as_posix()
 
 
-def ruby() -> str:
-    pass
+#def ruby(*args, string: str, attrs: list[str] | None = None, #fform: Format | None = None, flang: Lang | str| None = None) -> #str:
+#    if fform is None:
+#        fform = form
+#    if flang is None:
+#        flang = lang
+#    else:
+#        flang = Lang.get(flang)
+#
+#    r: list[str] = []
+#
+#    if fform in {"H", "X"}:
+#        r.append("<ruby")
+#        if attrs and "".join(attrs):
+#            a: str
+#            for a in attrs:
+#                r.append(f" {a}")
+#        r.append(">")
+#
+#    for arg in args:
+#        if isinstance(arg, str):
+#            r.append(arg)
+#        elif isinstance(arg, 
+#
+#    if flang.s in {"Bopo", "Hanb", "Hani", "Hans", "Hant", #"Hira", "Jpan", "Kana"}:
+#        open = "（"
+#        close = "）"
+#    else:
+#        open = "("
+#        close = ")"
+#
+#    if fform in {"H", "X"}:
+#        r.append("</ruby>")
 
 
 US_SPELLERS: set[LiteralString] = {"FM", "LR", "MH", "PH", "PW", "US"}
