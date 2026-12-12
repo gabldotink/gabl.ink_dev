@@ -13,6 +13,24 @@
       "eo": {
         "t": "Usono"
       }
+    },
+    "name_short": {
+      "en": {
+        "t": "US"
+      }
+    },
+    "adj": {
+      "en": {
+        "t": "American"
+      },
+      "fr": {
+        "t": "américain"
+      }
+    },
+    "adj_short": {
+      "en": {
+        "t": "US"
+      }
     }
   },
   "FR": {
@@ -41,6 +59,14 @@
       "ja-Latn": {
         "t": "Furansu"
       }
+    },
+    "adj": {
+      "en": {
+        "t": "French"
+      },
+      "fr": {
+        "t": "français"
+      }
     }
   },
   "GB": {
@@ -56,6 +82,21 @@
       },
       "eo": {
         "t": "Unuiĝinta Reĝlando"
+      }
+    },
+    "name_short": {
+      "en": {
+        "t": "UK"
+      }
+    },
+    "adj": {
+      "en": {
+        "t": "British"
+      }
+    },
+    "adj_short": {
+      "en": {
+        "t": "UK"
       }
     }
   },
@@ -85,6 +126,14 @@
       "ja-Latn": {
         "t": "Kanada"
       }
+    },
+    "adj": {
+      "en": {
+        "t": "Canadian"
+      },
+      "fr": {
+        "t": "canadien"
+      }
     }
   },
   "PT": {
@@ -112,6 +161,11 @@
       },
       "ja-Latn": {
         "t": "Porutogaru"
+      }
+    },
+    "adj": {
+      "en": {
+        "t": "Portuguese"
       }
     }
   },
@@ -148,6 +202,11 @@
       "eo": {
         "t": "Rusio"
       }
+    },
+    "adj": {
+      "en": {
+        "t": "Russian"
+      }
     }
   },
   "CN": {
@@ -179,6 +238,9 @@
       "eo": {
         "t": "Ĉinio"
       }
+    },
+    "adj": {
+      "en": "Chinese"
     }
   },
   "JP": {
@@ -206,6 +268,14 @@
       },
       "eo": {
         "t": "Japanio"
+      }
+    },
+    "adj": {
+      "en": {
+        "t": "Japanese"
+      },
+      "fr": {
+        "t": "japonais"
       }
     }
   },
@@ -235,6 +305,11 @@
       "ja-Latn-hepburn": {
         "t": "Burajiru"
       }
+    },
+    "adj": {
+      "en": {
+        "t": "Brazilian"
+      }
     }
   },
   "001": {
@@ -261,6 +336,9 @@
       "eo": {
         "t": "Aŭstralio"
       }
+    },
+    "adj": {
+      "en": "Australian"
     }
   }
 }

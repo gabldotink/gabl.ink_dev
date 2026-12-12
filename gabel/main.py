@@ -999,7 +999,7 @@ def resolve_i(to_resolve: str) -> str:
         return Path(INDEX/t).resolve(strict=True).as_posix()
 
 
-#def ruby(*args, string: str, attrs: list[str] | None = None, #fform: Format | None = None, flang: Lang | str| None = None) -> #str:
+#def ruby(*args, string: str, attrs: list[str] | None = None, fform: Format | None = None, flang: Lang | str | None = None) -> str:
 #    if fform is None:
 #        fform = form
 #    if flang is None:
