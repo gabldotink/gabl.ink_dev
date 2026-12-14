@@ -22,7 +22,7 @@
     },
     "fr": {
       "t": "page de titre de “jeudi”",
-      "Hf": "page de titre de <cite class{attr('r')}>jeudi</cite>",
+      "Hf": "page de titre de <cite class{attr(\"r\")}>jeudi</cite>",
       "L": "page de titre de \\textup{jeudi}"
     }
   },
@@ -37,30 +37,30 @@
     },
     "fr": {
       "t": "page de titre de «\u202fjeudi\u202f»",
-      "Hf": "page de titre de <cite class{attr('r')}>jeudi</cite>",
+      "Hf": "page de titre de <cite class{attr(\"r\")}>jeudi</cite>",
       "L": "page de titre de \\textit{jeudi}"
     }
   },
   "description": {
     "en": {
       "t": "The title page for “JoeRunner and\u00a0Co. Beta,” originally “JoeRunner and\u00a0Co.”",
-      "Hf": "The title page for <cite class{attr('i')}>JoeRunner and\u00a0Co. Beta</cite>, originally <cite class{attr('i')}>JoeRunner and\u00a0Co.</cite>",
+      "Hf": "The title page for <cite class{attr(\"i\")}>JoeRunner and\u00a0Co. Beta</cite>, originally <cite class{attr(\"i\")}>JoeRunner and\u00a0Co.</cite>",
       "L": "The title page for \\textit{JoeRunner and~Co. Beta}, originally \\textit{JoeRunner and~Co.}"
     },
     "fr": {
       "t": "La page de titre de «\u202fJoeRunner et\u00a0cie Bêta\u202f», intitulée originalement «\u202fJoeRunner et\u00a0cie\u202f».",
-      "Hf": "La page de titre de <cite class{attr('i')}>JoeRunner et\u00a0cie Bêta</cite>, intitulée originalement <cite class{attr('i')}>JoeRunner et\u00a0cie</cite>.",
+      "Hf": "La page de titre de <cite class{attr(\"i\")}>JoeRunner et\u00a0cie Bêta</cite>, intitulée originalement <cite class{attr(\"i\")}>JoeRunner et\u00a0cie</cite>.",
       "L": "La page de titre de \\textit{JoeRunner et~cie Bêta}, intitulée originalement \\textit{JoeRunner et~cie}."
     }
   },
   "tooltip": {
     "en": {
       "t": "pro tip for 5th\u00a0graders: DO NOT wake up at 6:30\u00a0a.m.",
-      "Hf": "pro tip for 5th\u00a0graders: <em class{attr('r')}>DO NOT</em> wake up at <time datetime{attr('06:30')}>6:30\u00a0a.m.</time>"
+      "Hf": "pro tip for 5th\u00a0graders: <em class{attr(\"r\")}>DO NOT</em> wake up at <time datetime{attr(\"06:30\")}>6:30\u00a0a.m.</time>"
     },
     "fr": {
       "t": "un conseil de pro pour les élèves de cinquième\u202f: ne vous réveillez pas à 6h30",
-      "Hf": "un conseil de pro pour les élèves de cinquième\u202f: ne vous réveillez pas à <time datetime{attr('06:30')}>6h30</time>"
+      "Hf": "un conseil de pro pour les élèves de cinquième\u202f: ne vous réveillez pas à <time datetime{attr(\"06:30\")}>6h30</time>"
     }
   },
   "transcript": [
@@ -68,10 +68,10 @@
       "H": "meta/logo",
       "d": {
         "en": {
-          "Hf": "<p><cite class{attr('i')}>JoeRunner and\u00a0Co.</cite>{close('p')}<p>by <span translate{attr('no')}>gabl</span>{close('p')}<p>episode\u00a01 <cite class{attr('i')}>Edulympiad</cite>{close('p')}<p>chapter\u00a01 “<cite>Thursday</cite>”{close('p')}"
+          "Hf": "<p><cite class{attr(\"i\")}>JoeRunner and\u00a0Co.</cite>{close(\"p\")}<p>by <span translate{attr(\"no\")}>gabl</span>{close(\"p\")}<p>episode\u00a01 <cite class{attr(\"i\")}>Edulympiad</cite>{close(\"p\")}<p>chapter\u00a01 “<cite>Thursday</cite>”{close(\"p\")}"
         },
         "fr": {
-          "Hf": "<p><cite class{attr('i')}>JoeRunner et\u00a0cie</cite>{close('p')}<p>par <span translate{attr('no')}>gabl</span>{close('p')}<p>épisode\u00a01 <cite class{attr('i')}>Edulympiade</cite>{close('p')}<p>chapitre\u00a01 <cite class{attr('i')}>jeudi</cite>{close('p')}"
+          "Hf": "<p><cite class{attr(\"i\")}>JoeRunner et\u00a0cie</cite>{close(\"p\")}<p>par <span translate{attr(\"no\")}>gabl</span>{close(\"p\")}<p>épisode\u00a01 <cite class{attr(\"i\")}>Edulympiade</cite>{close(\"p\")}<p>chapitre\u00a01 <cite class{attr(\"i\")}>jeudi</cite>{close(\"p\")}"
         }
       }
     },
@@ -79,10 +79,10 @@
       "H": "meta/none",
       "d": {
         "en": {
-          "Hf": "The setting is a bedroom. On the desk next to the bed are some notebooks and an alarm clock. It’s <time datetime{attr('2021-05-27T06:30-0600')}>6:30\u00a0a.m. on May\u00a027</time>, a Thursday. There is a button labeled “snooze” on the side of the alarm clock. The alarm is going off."
+          "Hf": "The setting is a bedroom. On the desk next to the bed are some notebooks and an alarm clock. It’s <time datetime{attr(\"2021-05-27T06:30-0600\")}>6:30\u00a0a.m. on May\u00a027</time>, a Thursday. There is a button labeled “snooze” on the side of the alarm clock. The alarm is going off."
         },
         "fr": {
-          "Hf": "La scène se passe dans une chambre. Sur le bureau à côté du lit, il y a des cahiers et un réveil. Il est <time datetime{attr('2021-05-27T06:30-0600')}>6h30 le 27\u00a0mai</time>, un jeudi. Il y a un bouton étiqueté «\u202fsnooze\u202f» sur le côté du réveil. L’alarme sonne."
+          "Hf": "La scène se passe dans une chambre. Sur le bureau à côté du lit, il y a des cahiers et un réveil. Il est <time datetime{attr(\"2021-05-27T06:30-0600\")}>6h30 le 27\u00a0mai</time>, un jeudi. Il y a un bouton étiqueté «\u202fsnooze\u202f» sur le côté du réveil. L’alarme sonne."
         }
       }
     },
@@ -101,10 +101,10 @@
       "H": "meta/tooltip",
       "d": {
         "en": {
-          "Hf": "pro tip for 5th graders: <em class{attr('r')}>DO NOT</em> wake up at <time datetime{attr('06:30')}>6:30\u00a0a.m.</time>"
+          "Hf": "pro tip for 5th graders: <em class{attr(\"r\")}>DO NOT</em> wake up at <time datetime{attr(\"06:30\")}>6:30\u00a0a.m.</time>"
         },
         "fr": {
-          "Hf": "Un conseil de pro pour les élèves de cinquième\u202f: ne vous réveillez pas à <time datetime{attr('06:30')}>6h30</time>"
+          "Hf": "Un conseil de pro pour les élèves de cinquième\u202f: ne vous réveillez pas à <time datetime{attr(\"06:30\")}>6h30</time>"
         }
       }
     }
@@ -121,10 +121,10 @@
         {
           "p": {
             "en": {
-              "Hf": "<span class{attr('i')}>Published at <cite>comics.gabl.ink</cite></span>"
+              "Hf": "<span class{attr(\"i\")}>Published at <cite>comics.gabl.ink</cite></span>"
             },
             "fr": {
-              "Hf": "<span class{attr('i')}>Publiée en anglais sur <cite>comics.gabl.ink</cite></span>"
+              "Hf": "<span class{attr(\"i\")}>Publiée en anglais sur <cite>comics.gabl.ink</cite></span>"
             }
           }
         },
@@ -132,17 +132,17 @@
           "p": {
             "en": {
               "t": "Hey there! Welcome to “JoeRunner\u00a0and\u00a0Co.”!",
-              "Hf": "Hey there! Welcome to <cite class{attr('i')}>JoeRunner\u00a0and\u00a0Co.</cite>!",
+              "Hf": "Hey there! Welcome to <cite class{attr(\"i\")}>JoeRunner\u00a0and\u00a0Co.</cite>!",
               "L": "Hey there! Welcome to \\textit{JoeRunner~and~Co.}!"
             },
             "fr": {
               "t": "Salut\u202f! Bienvenue dans «\u202fJoeRunner\u00a0et\u00a0cie\u202f»\u202f!",
-              "Hf": "Salut\u202f! Bienvenue dans <cite class{attr('i')}>JoeRunner\u00a0et\u00a0cie</cite>\u202f!",
+              "Hf": "Salut\u202f! Bienvenue dans <cite class{attr(\"i\")}>JoeRunner\u00a0et\u00a0cie</cite>\u202f!",
               "L": "Salut\\,! Bienvenue dans \\textit{JoeRunner~et~cie}\\,!"
             },
             "fr-CA": {
               "t": "Salut! Bienvenue dans «\u202fJoeRunner\u00a0et\u00a0cie\u202f»!",
-              "Hf": "Salut! Bienvenue dans <cite class{attr('i')}>JoeRunner\u00a0et\u00a0cie</cite>!",
+              "Hf": "Salut! Bienvenue dans <cite class{attr(\"i\")}>JoeRunner\u00a0et\u00a0cie</cite>!",
               "L": "Salut! Bienvenue dans \\textit{JoeRunner~et~cie}!"
             }
           }
@@ -150,10 +150,10 @@
         {
           "p": {
             "en": {
-              "Hf": "My name’s Gabriel, a.k.a. <span translate{attr('no')}>gabl</span>, and I can’t wait to share my passion‐project comics with you. I’ve been drawing these characters for several years, and I’ve wanted to do a webcomic for\u00a0.\u00a0.\u00a0. less years, but still multiple. Years."
+              "Hf": "My name’s Gabriel, a.k.a. <span translate{attr(\"no\")}>gabl</span>, and I can’t wait to share my passion‐project comics with you. I’ve been drawing these characters for several years, and I’ve wanted to do a webcomic for\u00a0.\u00a0.\u00a0. less years, but still multiple. Years."
             },
             "fr": {
-              "Hf": "Je m’appelle Gabriel, alias <span translate{attr('no')}>gabl</span>, et j’ai hâte de partager mes bandes dessinées, mes projets de passion, avec vous. Je dessine ces personnages depuis plusieurs années, et je veux faire un webcomic depuis… moins longtemps, mais encore plusieurs années."
+              "Hf": "Je m’appelle Gabriel, alias <span translate{attr(\"no\")}>gabl</span>, et j’ai hâte de partager mes bandes dessinées, mes projets de passion, avec vous. Je dessine ces personnages depuis plusieurs années, et je veux faire un webcomic depuis… moins longtemps, mais encore plusieurs années."
             }
           }
         },
@@ -180,7 +180,7 @@
         {
           "p": {
             "en": {
-              "Hf": "—\u2060<span translate{attr('no')}>gabl</span>",
+              "Hf": "—\u2060<span translate{attr(\"no\")}>gabl</span>",
               "t": "—\u2060gabl",
               "L": "\\mbox{---gabl}"
             },

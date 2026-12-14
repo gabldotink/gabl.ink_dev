@@ -137,10 +137,10 @@
         "t": "한글과 한자"
       },
       "en": {
-        "tf": "hangul and {italic('hanja',[lang_attr('ko-Latn')])}"
+        "tf": "hangul and {italic(\"hanja\",[lang_attr(\"ko-Latn\")])}"
       },
       "fr": {
-        "tf": "{italic('hangeul',[lang_attr('ko-Latn')])} et {italic('hanja',[lang_attr('ko-Latn')])}"
+        "tf": "{italic(\"hangeul\",[lang_attr(\"ko-Latn\")])} et {italic(\"hanja\",[lang_attr(\"ko-Latn\")])}"
       }
     }
   },
@@ -160,7 +160,7 @@
         "t": "hangul"
       },
       "fr": {
-        "tf": "{italic('hangeul',[lang_attr('ko-Latn')])}"
+        "tf": "{italic(\"hangeul\",[lang_attr(\"ko-Latn\")])}"
       }
     }
   },
@@ -262,7 +262,7 @@
         "lang": "ko",
         "name": {
           "en": {
-            "tf": "{italic('hanja',[lang_attr('ko-Latn')])}"
+            "tf": "{italic(\"hanja\",[lang_attr(\"ko-Latn\")])}"
           },
           "fr": {
             "e": "en"

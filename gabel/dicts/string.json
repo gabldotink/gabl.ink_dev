@@ -17,10 +17,10 @@
   },
   "video_not_supported": {
     "en": {
-      "Hf": "It looks like your web browser doesn’t support the <code>video</code> element. You can <a href{attr('video.webm')} hreflang{attr(f'{fargs[0]}')} type{attr('video/webm')} download=\"{fargs[1]} - {fargs[2]}.webm\">download the video</a> to watch with your preferred media player. You can also view the transcript for the video at “Transcript” below."
+      "Hf": "It looks like your web browser doesn’t support the <code>video</code> element. You can <a href{attr(\"video.webm\")} hreflang{attr(f\"{fargs[0]}\")} type{attr(\"video/webm\")} download=\"{fargs[1]} - {fargs[2]}.webm\">download the video</a> to watch with your preferred media player. You can also view the transcript for the video at “Transcript” below."
     },
     "fr": {
-      "Hf": "On dirait que votre navigateur Web ne prenne pas en charge l’élément <code>video</code>. Vous pouvez <a href{attr('video.webm')} hreflang{attr(f'{fargs[0]}')} type{attr('video/webm')} download=\"{fargs[1]} - {fargs[2]}.webm\">télécharger le vidéo</a> pour regarder avec votre lecteur multimédia préferé. Vous pouvez aussi voir le transcription pour le vidéo à «\u202fTranscription\u202f» au‐dessous."
+      "Hf": "On dirait que votre navigateur Web ne prenne pas en charge l’élément <code>video</code>. Vous pouvez <a href{attr(\"video.webm\")} hreflang{attr(f\"{fargs[0]}\")} type{attr(\"video/webm\")} download=\"{fargs[1]} - {fargs[2]}.webm\">télécharger le vidéo</a> pour regarder avec votre lecteur multimédia préferé. Vous pouvez aussi voir le transcription pour le vidéo à «\u202fTranscription\u202f» au‐dessous."
     }
   },
   "see_transcript": {
@@ -33,7 +33,7 @@
   },
   "series_title": {
     "en": {
-      "Hf": "<cite class{attr('i')}>{fargs[0]}</cite>"
+      "Hf": "<cite class{attr(\"i\")}>{fargs[0]}</cite>"
     },
     "fr": {
       "e": "en"
@@ -52,15 +52,15 @@
       "Hf": "“<cite>{fargs[0]}</cite>”"
     },
     "fr": {
-      "Hf": "<cite class{attr('i')}>{fargs[0]}</cite>"
+      "Hf": "<cite class{attr(\"i\")}>{fargs[0]}</cite>"
     }
   },
   "no_title": {
     "en": {
-      "tf": "{italic('No title')}"
+      "tf": "{italic(\"No title\")}"
     },
     "fr": {
-      "tf": "{italic('Sans titre')}"
+      "tf": "{italic(\"Sans titre\")}"
     }
   },
   "transcript_name": {
@@ -156,7 +156,7 @@
   },
   "license": {
     "en": {
-      "tf": "Licen{spellvar('se')}: "
+      "tf": "Licen{spellvar(\"se\")}: "
     },
     "fr": {
       "t": "Licence\u202f: "
@@ -164,7 +164,7 @@
   },
   "license_plural": {
     "en": {
-      "tf": "Licen{spellvar('se')}s: "
+      "tf": "Licen{spellvar(\"se\")}s: "
     },
     "fr": {
       "t": "Licences\u202f: "
@@ -316,7 +316,7 @@
   },
   "copyright_notice": {
     "en": {
-      "Hf": "<abbr title{attr('Copyright')}>©</abbr>\u00a0"
+      "Hf": "<abbr title{attr(\"Copyright\")}>©</abbr>\u00a0"
     },
     "fr": {
       "H": "<abbr title=\"Droit d’auteur\">©</abbr>\u00a0"

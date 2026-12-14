@@ -26,7 +26,7 @@
     "name": {
       "en": {
         "t": "TeX",
-        "Hf": "T<span class{attr('e')}>e</span>X",
+        "Hf": "T<span class{attr(\"e\")}>e</span>X",
         "T": "\\TeX"
       },
       "mul": {
@@ -40,7 +40,7 @@
     "name": {
       "en": {
         "t": "LaTeX",
-        "Hf": "L<span class{attr('a')}>a</span>T<span class{attr('e')}>e</span>X",
+        "Hf": "L<span class{attr(\"a\")}>a</span>T<span class{attr(\"e\")}>e</span>X",
         "L": "\\LaTeX"
       },
       "mul": {
@@ -58,13 +58,13 @@
       },
       "mul": {
         "te": "en",
-        "Hf": "<abbr lang{attr('en')} title=\"Hypertext Markup Language\"><span lang{attr(f'{flang}')}>HTML</span></abbr>"
+        "Hf": "<abbr lang{attr(\"en\")} title=\"Hypertext Markup Language\"><span lang{attr(f\"{flang}\")}>HTML</span></abbr>"
       }
     },
     "description": {
       "en": {
         "t": "Hypertext Markup Language (HTML), as defined by the WHATWG Living Standard.",
-        "H": "Hypertext Markup Language (HTML), as defined by the <a rel{attr('external')} href{attr('https://html.spec.whatwg.org/multipage/')} type{attr('text/html')} hreflang{attr('en-US')}><cite><abbr title=\"Web Hypertext Application Technology Working Group\">WHATWG</abbr></a> Living Standard</cite></a>."
+        "H": "Hypertext Markup Language (HTML), as defined by the <a rel{attr(\"external\")} href{attr(\"https://html.spec.whatwg.org/multipage/\")} type{attr(\"text/html\")} hreflang{attr(\"en-US\")}><cite><abbr title=\"Web Hypertext Application Technology Working Group\">WHATWG</abbr></a> Living Standard</cite></a>."
       }
     },
     "extension": "html",
@@ -78,13 +78,13 @@
       },
       "fr": {
         "t": "syntaxe XML pour l’HTML",
-        "H": "syntaxe <abbr lang{attr('en')} title=\"Extensible Markup Language\"><span lang{attr('fr')}XML</abbr> pour l’<abbr title=\"Hypertext Markup Language\">HTML</abbr>"
+        "H": "syntaxe <abbr lang{attr(\"en\")} title=\"Extensible Markup Language\"><span lang{attr(\"fr\")}XML</abbr> pour l’<abbr title=\"Hypertext Markup Language\">HTML</abbr>"
       }
     },
     "description": {
       "en-US": {
         "t": "Hypertext Markup Language (HTML)’s Extensible Markup Language (XML) syntax, as defined by the WHATWG Living Standard, section\u00a014, “The XML syntax.”",
-        "H": "Hypertext Markup Language (HTML)’s Extensible Markup Language (XML) syntax, as defined by the <a rel{attr('external')} href{attr('https://html.spec.whatwg.org/multipage/xhtml.html#the-xhtml-syntax')} type{attr('text/html')} hreflang{attr('en-US')}><cite><abbr title=\"Web Hypertext Application Technology Working Group\">WHATWG</abbr></a> Living Standard</cite>, section\u00a014, “<cite>The XML syntax</cite>.”</a>."
+        "H": "Hypertext Markup Language (HTML)’s Extensible Markup Language (XML) syntax, as defined by the <a rel{attr(\"external\")} href{attr(\"https://html.spec.whatwg.org/multipage/xhtml.html#the-xhtml-syntax\")} type{attr(\"text/html\")} hreflang{attr(\"en-US\")}><cite><abbr title=\"Web Hypertext Application Technology Working Group\">WHATWG</abbr></a> Living Standard</cite>, section\u00a014, “<cite>The XML syntax</cite>.”</a>."
       }
     },
     "extension": "xhtml",

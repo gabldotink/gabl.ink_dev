@@ -37,7 +37,7 @@
       "H": "meta/none",
       "d": {
         "en": {
-          "tf": "A one‐stor{'' if flang.t in ('US','PH') else 'e'}y building has a sign which reads “Schulz Elementary School.” The school and yard are surrounded by trees. Two girls talk in the yard, while another plays on a portable video game console. A boy with black hair stands by the door, looking a bit annoyed."
+          "tf": "A one‐stor{\"\" if flang.t in (\"US\",\"PH\") else \"e\"}y building has a sign which reads “Schulz Elementary School.” The school and yard are surrounded by trees. Two girls talk in the yard, while another plays on a portable video game console. A boy with black hair stands by the door, looking a bit annoyed."
         }
       }
     },
@@ -65,17 +65,17 @@
         {
           "p": {
             "en": {
-              "Hf": "<span class{attr('i')}>Published at <cite>comics.gabl.ink</cite></span>"
+              "Hf": "<span class{attr(\"i\")}>Published at <cite>comics.gabl.ink</cite></span>"
             },
             "fr": {
-              "Hf": "<span class{attr('i')}>Publiée en anglais sur <cite>comics.gabl.ink</cite></span>"
+              "Hf": "<span class{attr(\"i\")}>Publiée en anglais sur <cite>comics.gabl.ink</cite></span>"
             }
           }
         },
         {
           "p": {
             "en": {
-              "Hf": "I’m back! Between week‐long campouts, computer issues, low motivation, reading lots of <cite>Wikipedia</cite>, tweeting about the <cite class{attr('i')}>Mario</cite> movie, and discovering the lost city of Atlantis, I’ve had a lot on my plate. I’m pleased to announce that, <em>probably</em>, the pace of pages coming out should pick up, although unfortunately I’m still not ready to make an update schedule yet."
+              "Hf": "I’m back! Between week‐long campouts, computer issues, low motivation, reading lots of <cite>Wikipedia</cite>, tweeting about the <cite class{attr(\"i\")}>Mario</cite> movie, and discovering the lost city of Atlantis, I’ve had a lot on my plate. I’m pleased to announce that, <em>probably</em>, the pace of pages coming out should pick up, although unfortunately I’m still not ready to make an update schedule yet."
             }
           }
         },
@@ -89,14 +89,14 @@
         {
           "p": {
             "en": {
-              "Hf": "Who is that mysterious boy at the door? Will I ever flesh out the characters that are sitting around on the grass (that’s supposed to be grass)? Will I actually start posting more often, or will I slip into another slump of not drawing even though I love doing it? Find out next time on\u00a0.\u00a0.\u00a0. <cite class{attr('i')}>JoeRunner and\u00a0Co.</cite>! Or something!"
+              "Hf": "Who is that mysterious boy at the door? Will I ever flesh out the characters that are sitting around on the grass (that’s supposed to be grass)? Will I actually start posting more often, or will I slip into another slump of not drawing even though I love doing it? Find out next time on\u00a0.\u00a0.\u00a0. <cite class{attr(\"i\")}>JoeRunner and\u00a0Co.</cite>! Or something!"
             }
           }
         },
         {
           "p": {
             "en": {
-              "Hf": "—\u2060<span translate{attr('no')}>gabl</span>",
+              "Hf": "—\u2060<span translate{attr(\"no\")}>gabl</span>",
               "t": "—\u2060gabl",
               "L": "\\mbox{---gabl}"
             },

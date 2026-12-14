@@ -153,10 +153,10 @@
         {
           "p": {
             "en": {
-              "Hf": "<span class{attr('i')}>Published at <cite>comics.gabl.ink</cite></span>"
+              "Hf": "<span class{attr(\"i\")}>Published at <cite>comics.gabl.ink</cite></span>"
             },
             "fr": {
-              "Hf": "<span class{attr('i')}>Publiée en anglais sur <cite>comics.gabl.ink</cite></span>"
+              "Hf": "<span class{attr(\"i\")}>Publiée en anglais sur <cite>comics.gabl.ink</cite></span>"
             }
           }
         },
@@ -177,7 +177,7 @@
         {
           "p": {
             "en": {
-              "Hf": "Second, I’m renaming “episodes” to “seasons.” I know, I know, calm down. I know how attached people have gotten to episodes over the last five pages, but believe me, it’s for the greater good. I want you to know that I don’t make this dramatic change lightly, and that it has a purpose. I’m calling them seasons now because webcomic “episodes” have a different meaning in <cite class{attr('i')}>JoeRunner and\u00a0Co.</cite> than on <cite>Webtoon</cite>, the most popular webcomic publisher (that’s right, I mentioned <cite>Webtoon</cite> <em>twice</em>), in addition to the fact that having both “episodes” and “chapters” at once is a bit confusing. I hope your anger has more or less subsided; I understand, however, that it will likely take a long time for you to truly forgive me."
+              "Hf": "Second, I’m renaming “episodes” to “seasons.” I know, I know, calm down. I know how attached people have gotten to episodes over the last five pages, but believe me, it’s for the greater good. I want you to know that I don’t make this dramatic change lightly, and that it has a purpose. I’m calling them seasons now because webcomic “episodes” have a different meaning in <cite class{attr(\"i\")}>JoeRunner and\u00a0Co.</cite> than on <cite>Webtoon</cite>, the most popular webcomic publisher (that’s right, I mentioned <cite>Webtoon</cite> <em>twice</em>), in addition to the fact that having both “episodes” and “chapters” at once is a bit confusing. I hope your anger has more or less subsided; I understand, however, that it will likely take a long time for you to truly forgive me."
             }
           }
         },
@@ -191,7 +191,7 @@
         {
           "p": {
             "en": {
-              "Hf": "First, you can follow my <cite>Twitter</cite>, <a href{attr('https://x.com/i/user/1352061598836264960')} rel=\"external me\" type{attr('text/html')}>@gabldotink</a>. I don’t tweet too often, so it shouldn’t flood your timeline, and I’ll keep the latest comic pinned to my profile so you can easily get to the most recent one."
+              "Hf": "First, you can follow my <cite>Twitter</cite>, <a href{attr(\"https://x.com/i/user/1352061598836264960\")} rel=\"external me\" type{attr(\"text/html\")}>@gabldotink</a>. I don’t tweet too often, so it shouldn’t flood your timeline, and I’ll keep the latest comic pinned to my profile so you can easily get to the most recent one."
             }
           }
         },
@@ -205,14 +205,14 @@
         {
           "p": {
             "en": {
-              "Hf": "Thank you so much for reading <cite class{attr('i')}>JoeRunner\u00a0and\u00a0Co.</cite> This is personally my favorite page I’ve made so far, and as I continue to draw this comic, they’ll continue to get better. And I’m so glad I’m finally sharing these with such a potentially wide group of people\u2060—even if I only end up updating, like, once a month."
+              "Hf": "Thank you so much for reading <cite class{attr(\"i\")}>JoeRunner\u00a0and\u00a0Co.</cite> This is personally my favorite page I’ve made so far, and as I continue to draw this comic, they’ll continue to get better. And I’m so glad I’m finally sharing these with such a potentially wide group of people\u2060—even if I only end up updating, like, once a month."
             }
           }
         },
         {
           "p": {
             "en": {
-              "Hf": "<b>—\u2060<span translate{attr('no')}>gabl</span></b>",
+              "Hf": "<b>—\u2060<span translate{attr(\"no\")}>gabl</span></b>",
               "t": "—\u2060gabl",
               "L": "\\textbf{\\mbox{---gabl}}"
             },

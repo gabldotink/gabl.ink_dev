@@ -594,14 +594,14 @@ def get_l(key, fform: Format | None = None, flang: Lang | str | None = None, far
             if "H" in to_check:
                 return to_check["H"]
             elif "Hf" in to_check:
-                return eval(f"f'{to_check["Hf"]}'")
+                return eval(f"f{repr(to_check["Hf"])}")
             elif "He" in to_check:
                 return find_equals("H")
             elif "t" in to_check:
                 return text_to_html(to_check["t"])
             elif "tf" in to_check:
                 # TODO: This is probably correct
-                return f"{text_to_html(eval(f"f'{to_check["tf"]}'"))}"
+                return text_to_html(eval(f"f{repr(to_check["tf"])}"))
             elif "te" in to_check:
                 return text_to_html(find_equals("t"))
             elif "e" in to_check:
@@ -617,7 +617,7 @@ def get_l(key, fform: Format | None = None, flang: Lang | str | None = None, far
             if "i" in to_check:
                 return to_check["i"]
             elif "if" in to_check:
-                return eval(f"f'{to_check["if"]}'")
+                return eval(f"f{repr(to_check["if"])}")
             elif "ie" in to_check:
                 return find_equals("i")
             elif "e" in to_check:
@@ -633,19 +633,19 @@ def get_l(key, fform: Format | None = None, flang: Lang | str | None = None, far
             if "L" in to_check:
                 return to_check["L"]
             elif "Lf" in to_check:
-                return eval(f"f'{to_check["Lf"]}'")
+                return eval(f"f{repr(to_check["Lf"])}")
             elif "Le" in to_check:
                 return find_equals("L")
             elif "T" in to_check:
                 return to_check["T"]
             elif "Tf" in to_check:
-                return eval(f"f'{to_check["Tf"]}'")
+                return eval(f"f{repr(to_check["Tf"])}")
             elif "Te" in to_check:
                 return find_equals("T")
             elif "t" in to_check:
                 return text_to_latex(to_check["t"])
             elif "tf" in to_check:
-                return f"{text_to_latex(eval(f"f'{to_check["tf"]}'"))}"
+                return text_to_latex(eval(f"f{repr(to_check["tf"])}"))
             elif "te" in to_check:
                 return text_to_latex(find_equals("t"))
             elif "e" in to_check:
@@ -659,13 +659,13 @@ def get_l(key, fform: Format | None = None, flang: Lang | str | None = None, far
             to_check = key.get(o, {})
 
             if "Tf" in to_check:
-                return eval(f"f'{to_check["Tf"]}'")
+                return eval(f"f{repr(to_check["Tf"])}")
             elif "Te" in to_check:
                 return find_equals("T")
             elif "t" in to_check:
                 return text_to_latex(to_check["t"])
             elif "tf" in to_check:
-                return eval(f"{text_to_latex(f"{to_check["tf"]}")}")
+                return text_to_latex(eval(f"f{repr(to_check["tf"])}"))
             elif "te" in to_check:
                 return text_to_latex(find_equals("t"))
             elif "e" in to_check:
@@ -681,7 +681,7 @@ def get_l(key, fform: Format | None = None, flang: Lang | str | None = None, far
             if "t" in to_check:
                 return to_check["t"]
             elif "tf" in to_check:
-                return eval(f"f'{to_check["tf"]}'")
+                return eval(f"f{repr(to_check['tf'])}")
             elif "te" in to_check:
                 return find_equals("t")
             elif "e" in to_check:
@@ -697,19 +697,19 @@ def get_l(key, fform: Format | None = None, flang: Lang | str | None = None, far
             if "X" in to_check:
                 return to_check["X"]
             elif "Xf" in to_check:
-                return eval(f"f'{to_check["Xf"]}'")
+                return eval(f"f{repr(to_check["Xf"])}")
             elif "Xe" in to_check:
                 return find_equals("X")
             elif "H" in to_check:
                 return to_check["H"]
             elif "Hf" in to_check:
-                return eval(f"f'{to_check["Hf"]}'")
+                return eval(f"f{repr(to_check["Hf"])}")
             elif "He" in to_check:
                 return find_equals("H")
             elif "t" in to_check:
                 return text_to_html(to_check["t"])
             elif "tf" in to_check:
-                return eval(f"f'{to_check["tf"]}'")
+                return eval(f"f{repr(to_check["tf"])}")
             elif "te" in to_check:
                 return text_to_html(find_equals("t"))
             elif "e" in to_check:
