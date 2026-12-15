@@ -182,7 +182,10 @@
         "t": "la japana"
       }
     },
-    "script": "Jpan"
+    "script": "Jpan",
+    "fallback": [
+      "zh"
+    ]
   },
   "zh": {
     "name": {
@@ -234,7 +237,10 @@
         "t": "la korea"
       }
     },
-    "script": "Kore"
+    "script": "Kore",
+    "fallback": [
+      "zh"
+    ]
   },
   "eo": {
     "name": {
@@ -278,5 +284,195 @@
         "t": "No linguistic content"
       }
     }
+  },
+  "cmn": {
+    "name": {
+      "en": {
+        "t": "Mandarin Chinese"
+      }
+    },
+    "fallback": [
+      "zh"
+    ]
+  },
+  "cdo": {
+    "name": {
+      "en": {
+        "t": "Min Dong Chinese"
+      }
+    },
+    "fallback": [
+      "zh"
+    ]
+  },
+  "cjy": {
+    "name": {
+      "en": {
+        "t": "Jinyu Chinese"
+      }
+    },
+    "fallback": [
+      "zh"
+    ]
+  },
+  "cnp": {
+    "name": {
+      "en": {
+        "t": "Northern Ping Chinese"
+      }
+    },
+    "fallback": [
+      "zh"
+    ]
+  },
+  "cpx": {
+    "name": {
+      "en": {
+        "t": "Pu‐Xian Chinese"
+      }
+    },
+    "fallback": [
+      "zh"
+    ]
+  },
+  "csp": {
+    "name": {
+      "en": {
+        "t": "Southern Ping Chinese"
+      }
+    },
+    "fallback": [
+      "zh"
+    ]
+  },
+  "czh": {
+    "name": {
+      "en": {
+        "t": "Huizhou Chinese"
+      }
+    },
+    "fallback": [
+      "zh"
+    ]
+  },
+  "czo": {
+    "name": {
+      "en": {
+        "t": "Min Zhong Chinese"
+      }
+    },
+    "fallback": [
+      "zh"
+    ]
+  },
+  "gan": {
+    "name": {
+      "en": {
+        "t": "Gan Chinese"
+      }
+    },
+    "fallback": [
+      "zh"
+    ]
+  },
+  "hak": {
+    "name": {
+      "en": {
+        "t": "Hakka Chinese"
+      }
+    },
+    "fallback": [
+      "zh"
+    ]
+  },
+  "hnm": {
+    "name": {
+      "en": {
+        "t": "Hainanese"
+      }
+    },
+    "fallback": [
+      "zh"
+    ]
+  },
+  "hsn": {
+    "name": {
+      "en": {
+        "t": "Xiang Chinese"
+      }
+    },
+    "fallback": [
+      "zh"
+    ]
+  },
+  "mnp": {
+    "name": {
+      "en": {
+        "t": "Min Bei Chinese"
+      }
+    },
+    "fallback": [
+      "zh"
+    ]
+  },
+  "luh": {
+    "name": {
+      "en": {
+        "t": "Leizhou Chinese"
+      }
+    },
+    "fallback": [
+      "zh"
+    ]
+  },
+  "lzh": {
+    "name": {
+      "en": {
+        "t": "Literary Chinese"
+      }
+    },
+    "fallback": [
+      "zh"
+    ]
+  },
+  "nan": {
+    "name": {
+      "en": {
+        "t": "Min Nan Chinese"
+      }
+    },
+    "fallback": [
+      "zh"
+    ]
+  },
+  "sjc": {
+    "name": {
+      "en": {
+        "t": "Shaojiang Chinese"
+      }
+    },
+    "fallback": [
+      "zh"
+    ]
+  },
+  "wuu": {
+    "name": {
+      "en": {
+        "t": "Wu Chinese"
+      }
+    },
+    "fallback": [
+      "zh"
+    ]
+  },
+  "yue": {
+    "name": {
+      "en": {
+        "t": "Cantonese"
+      }
+    },
+    "fallback": [
+      "zh"
+    ]
   }
 }
