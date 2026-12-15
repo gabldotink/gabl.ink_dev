@@ -40,11 +40,11 @@
     }
   },
   "comma_page": {
-    "fr": {
+    "en": {
       "tf": ", page\u00a0{fargs[0]} "
     },
-    "en": {
-      "e": "fr"
+    "fr": {
+      "e": "en"
     }
   },
   "page_title": {

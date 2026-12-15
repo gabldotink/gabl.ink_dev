@@ -35,11 +35,11 @@
   },
   "FR": {
     "name": {
-      "fr": {
+      "en": {
         "t": "France"
       },
-      "en": {
-        "e": "fr"
+      "fr": {
+        "e": "en"
       },
       "es": {
         "t": "Francia"
@@ -102,11 +102,11 @@
   },
   "CA": {
     "name": {
-      "fr": {
+      "en": {
         "t": "Canada"
       },
-      "en": {
-        "e": "fr"
+      "fr": {
+        "e": "en"
       },
       "es": {
         "t": "Canadá"

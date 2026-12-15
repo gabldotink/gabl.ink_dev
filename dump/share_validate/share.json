@@ -35,12 +35,9 @@
   },
   "x": {
     "name": {
-      "en": {
+      "mul": {
         "t": "X",
         "H": "<cite>X</cite>"
-      },
-      "mul": {
-        "e": "en"
       }
     },
     "base": "https://x.com/intent/tweet?",
