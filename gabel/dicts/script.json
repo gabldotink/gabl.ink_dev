@@ -25,7 +25,7 @@
           "ja-Hrkt": {
             "t": "ローマじ"
           },
-          "ja-Latn-hepburn": {
+          "ja-Latn": {
             "t": "rōmaji"
           }
         }
@@ -64,7 +64,7 @@
       "ja-Hrkt": {
         "t": "かんじ、ひらがな、カタカナ"
       },
-      "ja-Latn-hepburn": {
+      "ja-Latn": {
         "t": "kanji, hiragana, katakana"
       },
       "en": {
@@ -233,7 +233,7 @@
       "ja-Hira": {
         "t": "かんじ"
       },
-      "ja-Latn-hepburn": {
+      "ja-Latn": {
         "t": "kanji"
       },
       "ko": {

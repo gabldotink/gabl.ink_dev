@@ -202,7 +202,7 @@
     "ja-Hrkt": {
       "e": "ja-Hira"
     },
-    "ja-Latn-hepburn": {
+    "ja-Latn": {
       "t": "‑nen ",
       "L": "\\mbox{-nen} "
     },
@@ -229,7 +229,7 @@
     "ja-Hrkt": {
       "e": "ja-Hira"
     },
-    "ja-Latn-hepburn": {
+    "ja-Latn": {
       "t": "‑gatsu ",
       "L": "\\mbox{-gatsu} "
     },
@@ -253,7 +253,7 @@
     "ja-Hrkt": {
       "e": "ja-Hira"
     },
-    "ja-Latn-hepburn": {
+    "ja-Latn": {
       "t": "‑nichi",
       "L": "\\mbox{-nichi}"
     },
@@ -280,7 +280,7 @@
     "ja-Hrkt": {
       "e": "ja-Hira"
     },
-    "ja-Latn-hepburn": {
+    "ja-Latn": {
       "t": "kigenzen"
     },
     "ko": {
