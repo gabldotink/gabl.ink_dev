@@ -17,8 +17,8 @@ __version__ = "0"
 SCRIPT: Path = Path(__file__).resolve(strict=True)
 GABEL: Path = SCRIPT.parent.resolve(strict=True)
 ROOT: Path = GABEL.parent.resolve(strict=True)
-DICTS: Path = Path(GABEL/"dicts").resolve(strict=True)
-INDEX: Path = Path(GABEL/".."/"i").resolve(strict=True)
+DICTS: Path = Path(GABEL, "dicts").resolve(strict=True)
+INDEX: Path = Path(GABEL, "..", "i").resolve(strict=True)
 
 type Format = Literal["H", "i", "L", "T", "t", "X"]
 type HtmlFormat = Literal["H", "X"]
@@ -767,7 +767,7 @@ def head(fform: Format | None = None, flang: Lang | None = None) -> str:
             f"<link href{attr(f"{styles}/{flang.l}.css")} hreflang{attr("zxx")} rel{attr("stylesheet")}{close()}"
             f"{
             f"<link href{attr(f"{styles}/{data[i]["type"]}.css")} hreflang{attr("zxx")} rel{attr("stylesheet")}{close()}"
-                if Path(GABEL/"styles"/f"{data[i]["type"]}.css").is_file()
+                if Path(GABEL, "styles", f"{data[i]["type"]}.css").is_file()
             else
                 ""
             }"
@@ -779,13 +779,13 @@ def head(fform: Format | None = None, flang: Lang | None = None) -> str:
 
         for o, c, f in (
             ("description", get_l(data[i]["description"], "t"), None),
-            ("image", f"{canonical}image.png", Path(INDEX)/i/f"{flang}".lower()/"image.png"),
+            ("image", f"{canonical}image.png", Path(INDEX, i, f"{flang}".lower(), "image.png")),
             ("locale", f"{flang.l}_{flang.t}", None),
             ("site_name", "gabl.ink", None),
             ("title", get_l(data[i]["title"], "t"), None),
             ("type", "article", None),
             ("url", canonical, None),
-            ("video", f"{canonical}video.webm", Path(INDEX)/i/f"{flang}".lower()/"video.webm")
+            ("video", f"{canonical}video.webm", Path(INDEX, i, f"{flang}".lower(), "video.webm"))
         ):
             if f:
                 if not f.is_file():
@@ -794,7 +794,7 @@ def head(fform: Format | None = None, flang: Lang | None = None) -> str:
 
         r.append(
             f"<script type{attr("application/ld+json")}>"
-            f"{text_to_html(Path(INDEX/i/f"{flang}".lower()/"index.jsonld").read_text(encoding="utf-8").removesuffix("\n"))}"
+            f"{text_to_html(Path(INDEX, i, f"{flang}".lower(), "index.jsonld").read_text(encoding="utf-8").removesuffix("\n"))}"
             "</script>"
 
             f"{"</head>" if fform == "X" else ""}"
@@ -917,7 +917,7 @@ def make_jsonld(from_i: dict, flang: Lang | None = None) -> None:
     ):
         j[k] = c
 
-    output_file_path: Path = Path(INDEX)/i/f"{lang}".lower()/"index.jsonld"
+    output_file_path: Path = Path(INDEX, i, f"{lang}".lower(), "index.jsonld")
     output_file_path.touch()
 
     # TODO: Merge with main loop?
@@ -995,7 +995,7 @@ def resolve_i(to_resolve: str) -> str:
     if re.fullmatch(r"^\.\.?(/?|/.*)$", to_resolve):
         return t.resolve(strict=True).relative_to(INDEX).as_posix()
     else:
-        return Path(INDEX/t).resolve(strict=True).as_posix()
+        return Path(INDEX, t).resolve(strict=True).as_posix()
 
 
 #def ruby(*args, string: str, attrs: list[str] | None = None, fform: Format | None = None, flang: Lang | str | None = None) -> str:
@@ -1176,7 +1176,7 @@ for dictionary in (
     "disclaim", "format", "lang", "license", "month", "region", "script",
     "string", "weekday"
 ):
-    with open(Path(DICTS)/f"{dictionary}.json", "r", encoding="utf-8") as f:
+    with open(Path(DICTS, f"{dictionary}.json"), "r", encoding="utf-8") as f:
         ddict[dictionary] = json.load(f, parse_float=Decimal)
 
 data: dict = {}
@@ -1255,17 +1255,17 @@ if __name__ == "__main__":
                         "</nav>"
                     )
 
-                    if Path(INDEX/i/f"{lang}".lower()/"video.webm").is_file():
+                    if Path(INDEX, i, f"{lang}".lower(), "video.webm").is_file():
                         F.append(
                             f"<video controls{attr("")} id{attr("M")} poster{attr("image.png")} preload{attr("auto")}>"
                             f"<source src{attr("video.webm")} type{attr("video/webm")}{close()}"
                         )
-                        if Path(INDEX/i/f"{lang}".lower()/"subs.vtt").is_file():
+                        if Path(INDEX, i, f"{lang}".lower(), "subs.vtt").is_file():
                             F.append(
                                 f"<track default{attr("")} kind{attr("subtitles")} src{attr("subs.vtt")} srclang{attr(f"{lang}")} "
                                 f"label{attr(Lang.say(lang, "t"))}{close()}"
                             )
-                        if Path(INDEX/i/f"{lang}".lower()/"cc.vtt").is_file():
+                        if Path(INDEX, i, f"{lang}".lower(), "cc.vtt").is_file():
                             F.append(
                                 f"<track kind{attr("captions")} "
                                 f"label{attr(f"{Lang.say(lang, "t")}{get_l(ddict["string"]["cc"])}")} "
@@ -1275,7 +1275,7 @@ if __name__ == "__main__":
                             f"{get_l(ddict["string"]["video_not_supported"], fargs=[lang, get_l(data[data[i]["location"]["series"]]["title"], "t"), get_l(data[i]["title"], "t"), get_l(data[i]["title"], "t")])}"
                             "</video>"
                         )
-                    elif Path(INDEX/i/f"{lang}".lower()/"image.png").is_file():
+                    elif Path(INDEX, i, f"{lang}".lower(), "image.png").is_file():
                         F.append(f"<picture id{attr("M")}")
                         if get_l(data[i].get("tooltip", {})) is not None:
                             F.append(f" title{attr(get_l(data[i].get("tooltip", {}), "t"))}")
@@ -1457,7 +1457,7 @@ if __name__ == "__main__":
 
                 F: str = "".join(F)
 
-                output_file_path: Path = Path(INDEX)/i/f"{lang}".lower()/f"index.{ddict["format"][form]["extension"]}"
+                output_file_path: Path = Path(INDEX, i, f"{lang}".lower(), f"index.{ddict["format"][form]["extension"]}")
                 output_file_path.parent.mkdir(parents=True, exist_ok=True)
                 output_file_path.touch()
 
