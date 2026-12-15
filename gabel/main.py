@@ -23,6 +23,7 @@ INDEX: Path = Path(GABEL, "..", "i").resolve(strict=True)
 type Format = Literal["H", "i", "L", "T", "t", "X"]
 type HtmlFormat = Literal["H", "X"]
 
+
 class Date:
     """Replacement for ``datetime.date`` and ``datetime.datetime``.
 
@@ -31,15 +32,17 @@ class Date:
 
     Works perfectly! If the input is already well-formed.
     """
+
     def __init__(
-        self, y: int | None = None,
-              m: int | None = None,
-              d: int | None = None,
-              h: int | None = None,
-              n: int | None = None,
-              s: int | None = None,
-              f: int | None = None,
-              z: int | None = None
+        self,
+        y: int | None = None,
+        m: int | None = None,
+        d: int | None = None,
+        h: int | None = None,
+        n: int | None = None,
+        s: int | None = None,
+        f: int | None = None,
+        z: int | None = None,
     ):
         if (m is not None) and (m < 1 or m > 12):
             raise ValueError("Invalid month")
@@ -68,14 +71,15 @@ class Date:
 
     @classmethod
     def make(
-        cls, y: int | None = None,
-             m: int | None = None,
-             d: int | None = None,
-             h: int | None = None,
-             n: int | None = None,
-             s: int | None = None,
-             f: int | None = None,
-             z: int | None = None
+        cls,
+        y: int | None = None,
+        m: int | None = None,
+        d: int | None = None,
+        h: int | None = None,
+        n: int | None = None,
+        s: int | None = None,
+        f: int | None = None,
+        z: int | None = None,
     ) -> "Date":
         return cls(y, m, d, h, n, s, f, z)
 
@@ -144,14 +148,14 @@ class Date:
             if d.m is not None:
                 if flang.t == "US":
                     r.append(
-                        f"{get_l(ddict["month"]["months"][d.m-1]["name"])}"
+                        f"{get_l(ddict["month"]["months"][d.m - 1]["name"])}"
                         f"{f"\xa0{d.d}," if d.d is not None else ""}"
                         " "
                     )
                 elif flang.t == "GB":
                     r.append(
                         f"{f"{d.d}\xa0" if d.d is not None else ""}"
-                        f"{get_l(ddict["month"]["months"][d.m-1]["name"])}"
+                        f"{get_l(ddict["month"]["months"][d.m - 1]["name"])}"
                         " "
                     )
             if ad:
@@ -164,7 +168,7 @@ class Date:
                 elif d.d is not None:
                     r.append(f"{d.d}\xa0")
                 r.append(
-                    f"{get_l(ddict["month"]["months"][d.m-1]["name"])} "
+                    f"{get_l(ddict["month"]["months"][d.m - 1]["name"])} "
                 )
             r.append(f"{d.y}")
             if ad:
@@ -173,7 +177,7 @@ class Date:
             if d.m is not None:
                 r.append(
                     f"{f"{d.d}\xa0de\xa0" if d.d is not None else ""}"
-                    f"{get_l(ddict["month"]["months"][d.m-1]["name"])}"
+                    f"{get_l(ddict["month"]["months"][d.m - 1]["name"])}"
                     " de "
                 )
             r.append(f"{d.y}")
@@ -198,6 +202,7 @@ class Date:
     def __str__(self) -> str:
             """Returns a string suitable for a ``datetime`` attribute
             in HTML."""
+
             if not isinstance(self.y, int) or not self.y:
                 raise ValueError("Invalid datetime object")
 
@@ -247,6 +252,7 @@ class Lang:
 
     Like ``Date``, works perfectly if the input is already well-formed.
     """
+
     def __init__(
         self, l: str,
               i: bool = True,
@@ -403,6 +409,7 @@ def attr(string: str, fform: HtmlFormat | None = None) -> str:
     >>> attr('"')
     '=\\'"\\''
     """
+
     if not isinstance(string, str):
         raise TypeError("Not a string")
     if fform is None:
@@ -533,6 +540,7 @@ def expand_parts(parts: list[str | int]) -> list[int]:
     >>> expand_parts([4, 7, "1-5"])
     [1, 2, 3, 4, 5, 7]
     """
+
     r: set[int] = set()
 
     for part in parts:
@@ -813,6 +821,7 @@ def id_base(id_i: str) -> str:
     >>> id_base("foo/bar/baz")
     'baz'
     """
+
     if "/" in id_i:
         return id_i.rpartition("/")[2]
     else:
@@ -829,6 +838,7 @@ def id_parent(id_i: str) -> str | None:
     >>> id_parent("foo/bar/baz")
     'foo/bar'
     """
+
     if "/" in id_i:
         return id_i.rpartition("/")[0]
     else:
@@ -1128,6 +1138,7 @@ def to_regional_indicators(string: str) -> str:
     >>> to_regional_indicators("US")
     '🇺🇸'
     """
+
     out_chars: list[str] = []
     for ch in string:
         out_chars.append(chr(0x1f1e6+(ord(ch)-65)))
@@ -1143,6 +1154,7 @@ def to_sentence_case(string: str, flang: Lang | None = None) -> str:
     >>> to_sentence_case("français", Lang.get("fr"))
     'Français'
     """
+
     if flang is None:
         flang = lang
     else:
