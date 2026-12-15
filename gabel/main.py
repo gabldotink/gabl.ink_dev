@@ -172,7 +172,7 @@ class Date:
                 )
             r.append(f"{d.y}")
             if ad:
-                r.append(f"\xa0ap.\xa0J.‑C.")
+                r.append("\xa0ap.\xa0J.‑C.")
         elif flang.l == "es":
             if d.m is not None:
                 r.append(
@@ -182,7 +182,7 @@ class Date:
                 )
             r.append(f"{d.y}")
             if ad:
-                r.append(f"\xa0d.\xa0C.")
+                r.append("\xa0d.\xa0C.")
         elif flang.l in {"ja", "ko", "zh"}:
             r.append(
                 f"{d.y}{get_l(ddict["string"]["say_date_cjk_year"])}"
@@ -396,17 +396,17 @@ def attr(string: str, fform: HtmlFormat | None = None) -> str:
     quotation marks as appropriate, and the string with characters
     escapes as necessary if the input is not empty.
 
-    >>> attr("")
+    >>> attr("", fform="H")
     ''
-    >>> attr("hello, world")
+    >>> attr("hello, world", fform="H")
     '="hello, world"'
-    >>> attr("&")
+    >>> attr("&", fform="H")
     '=&'
-    >>> attr("&amp;")
+    >>> attr("&amp;", fform="H")
     '=&amp;amp;'
-    >>> attr("'")
+    >>> attr("'", fform="H")
     '="\\'"'
-    >>> attr('"')
+    >>> attr('"', fform="H")
     '=\\'"\\''
     """
 
@@ -507,7 +507,7 @@ def attr(string: str, fform: HtmlFormat | None = None) -> str:
 #            elif flang.r == "GB":
 #                r.append("‘")
 #            if fform in {"H", "X"}:
-#                
+#
 #
 #    return "".join(r)
 
@@ -601,14 +601,14 @@ def get_l(key, fform: Format | None = None, flang: Lang | str | None = None, far
             if "H" in to_check:
                 return to_check["H"]
             elif "Hf" in to_check:
-                return eval(f"f{repr(to_check["Hf"])}")
+                return eval(f"f{to_check["Hf"]!r}")
             elif "He" in to_check:
                 return find_equals("H")
             elif "t" in to_check:
                 return text_to_html(to_check["t"])
             elif "tf" in to_check:
                 # TODO: This is probably correct
-                return text_to_html(eval(f"f{repr(to_check["tf"])}"))
+                return text_to_html(eval(f"f{to_check["tf"]!r}"))
             elif "te" in to_check:
                 return text_to_html(find_equals("t"))
             elif "e" in to_check:
@@ -624,7 +624,7 @@ def get_l(key, fform: Format | None = None, flang: Lang | str | None = None, far
             if "i" in to_check:
                 return to_check["i"]
             elif "if" in to_check:
-                return eval(f"f{repr(to_check["if"])}")
+                return eval(f"f{to_check["if"]!r}")
             elif "ie" in to_check:
                 return find_equals("i")
             elif "e" in to_check:
@@ -640,19 +640,19 @@ def get_l(key, fform: Format | None = None, flang: Lang | str | None = None, far
             if "L" in to_check:
                 return to_check["L"]
             elif "Lf" in to_check:
-                return eval(f"f{repr(to_check["Lf"])}")
+                return eval(f"f{to_check["Lf"]!r}")
             elif "Le" in to_check:
                 return find_equals("L")
             elif "T" in to_check:
                 return to_check["T"]
             elif "Tf" in to_check:
-                return eval(f"f{repr(to_check["Tf"])}")
+                return eval(f"f{to_check["Tf"]!r}")
             elif "Te" in to_check:
                 return find_equals("T")
             elif "t" in to_check:
                 return text_to_latex(to_check["t"])
             elif "tf" in to_check:
-                return text_to_latex(eval(f"f{repr(to_check["tf"])}"))
+                return text_to_latex(eval(f"f{to_check["tf"]!r}"))
             elif "te" in to_check:
                 return text_to_latex(find_equals("t"))
             elif "e" in to_check:
@@ -666,13 +666,13 @@ def get_l(key, fform: Format | None = None, flang: Lang | str | None = None, far
             to_check = key.get(o, {})
 
             if "Tf" in to_check:
-                return eval(f"f{repr(to_check["Tf"])}")
+                return eval(f"f{to_check["Tf"]!r}")
             elif "Te" in to_check:
                 return find_equals("T")
             elif "t" in to_check:
                 return text_to_latex(to_check["t"])
             elif "tf" in to_check:
-                return text_to_latex(eval(f"f{repr(to_check["tf"])}"))
+                return text_to_latex(eval(f"f{to_check["tf"]!r}"))
             elif "te" in to_check:
                 return text_to_latex(find_equals("t"))
             elif "e" in to_check:
@@ -688,7 +688,7 @@ def get_l(key, fform: Format | None = None, flang: Lang | str | None = None, far
             if "t" in to_check:
                 return to_check["t"]
             elif "tf" in to_check:
-                return eval(f"f{repr(to_check['tf'])}")
+                return eval(f"f{to_check["tf"]!r}")
             elif "te" in to_check:
                 return find_equals("t")
             elif "e" in to_check:
@@ -704,19 +704,19 @@ def get_l(key, fform: Format | None = None, flang: Lang | str | None = None, far
             if "X" in to_check:
                 return to_check["X"]
             elif "Xf" in to_check:
-                return eval(f"f{repr(to_check["Xf"])}")
+                return eval(f"f{to_check["Xf"]!r}")
             elif "Xe" in to_check:
                 return find_equals("X")
             elif "H" in to_check:
                 return to_check["H"]
             elif "Hf" in to_check:
-                return eval(f"f{repr(to_check["Hf"])}")
+                return eval(f"f{to_check["Hf"]!r}")
             elif "He" in to_check:
                 return find_equals("H")
             elif "t" in to_check:
                 return text_to_html(to_check["t"])
             elif "tf" in to_check:
-                return eval(f"f{repr(to_check["tf"])}")
+                return eval(f"f{to_check["tf"]!r}")
             elif "te" in to_check:
                 return text_to_html(find_equals("t"))
             elif "e" in to_check:
@@ -729,26 +729,24 @@ def head(fform: Format | None = None, flang: Lang | None = None) -> str:
     if flang is None:
         flang = lang
 
-    r: list[str] = []
-
     if fform in {"H", "X"}:
-        r = [
-            f"<!DOCTYPE html>"
-            f"<html "
+        r: list[str] = [
+            ("<!DOCTYPE html>"
+            "<html "
             f"dir{attr(flang.dir())} "
             f"itemscope{attr("")} "
             f"itemtype{attr("https://schema.org/WebPage")} "
             f"{lang_attr(f"{flang}")} "
-            f"prefix=\"og: https://ogp.me/ns#\""
+            f'prefix="og: https://ogp.me/ns#"'
             f"{' xmlns="http://www.w3.org/1999/xhtml"' if fform == "X" else ""}"
             ">"
 
             f"{"<head>" if fform == "X" else ""}"
 
             f"<meta charset{attr("utf-8")}{close()}"
-            f'<meta content=\"width=device-width\" name{attr("viewport")}{close()}'
+            f'<meta content="width=device-width" name{attr("viewport")}{close()}'
 
-            f"<title>{get_l(ddict["string"]["html_title"], fargs=[get_l(data[i]["title"], "t")])}</title>"
+            f"<title>{get_l(ddict["string"]["html_title"], fargs=[get_l(data[i]["title"], "t")])}</title>")
         ]
 
         if data[i].get("copyright", {}).get("license"):
@@ -795,9 +793,8 @@ def head(fform: Format | None = None, flang: Lang | None = None) -> str:
             ("url", canonical, None),
             ("video", f"{canonical}video.webm", Path(INDEX, i, f"{flang}".lower(), "video.webm"))
         ):
-            if f:
-                if not f.is_file():
-                    continue
+            if f and not f.is_file():
+                continue
             r.append(f"<meta content{attr(c)} property{attr(f"og:{o}")}{close()}")
 
         r.append(
@@ -862,9 +859,9 @@ def italic(string: str, attrs: list[str] | None = None, fform: Format | None = N
         r.append(f">{string}</i>")
         return "".join(r)
     elif fform == "X":
-        return f"\\textit{{{string}}}"
+        return Rf"\textit{{{string}}}"
     elif fform == "T":
-        return f"{{\\it {string}}}"
+        return Rf"{{\it {string}}}"
 
 
 def lang_attr(tag: str | Lang, fform: HtmlFormat | None = None, flang: Lang | None = None) -> str:
@@ -968,7 +965,7 @@ def make_nav_button(button: Literal["f", "p", "n", "l"], flang: Lang | None = No
             r.append(attr(get_l(ddict["string"]["nav_button_page_title"], flang=flang, fargs=[get_l(data[f"{data[i]["location"]["series"]}/{data[data[i]["location"]["series"]][button_id]}"]["title"], "t")])))
         elif button in {"p", "n"}:
             r.append(attr(get_l(ddict["string"]["nav_button_page_title"], fargs=[get_l(data[f"{data[i]["location"]["series"]}/{data[i]["location"][button_id]}"]["title"], "t")])))
-        r.append(f"><a href")
+        r.append("><a href")
         if button in {"f", "l"}:
             r.append(attr(f"../../{data[data[i]["location"]["series"]][button_id]}/{f"{flang}".lower()}/"))
         elif button in {"p", "n"}:
@@ -1029,7 +1026,7 @@ def resolve_i(to_resolve: str) -> str:
 #    for arg in args:
 #        if isinstance(arg, str):
 #            r.append(arg)
-#        elif isinstance(arg, 
+#        elif isinstance(arg,
 #
 #    if flang.s in {"Bopo", "Hanb", "Hani", "Hans", "Hant", #"Hira", "Jpan", "Kana"}:
 #        open = "（"
@@ -1100,8 +1097,8 @@ def text_to_html(string: str, fform: HtmlFormat | None = None) -> str:
 
 
 def text_to_json(string: str) -> str:
-    string = string.replace("\\", "\\\\")
-    string = string.replace('"', '\\"')
+    string = string.replace("\\", R"\\")
+    string = string.replace('"', R'\"')
     return string
 
 
@@ -1112,15 +1109,15 @@ def text_to_latex(string: str) -> str:
         ("~", "textasciitilde")
     ):
         C = re.escape(C)
-        string = re.sub(fr"{C}(?=[A-Za-z])", lambda _: f"\\{R} ", string)
-        string = re.sub(fr"{C}(?![A-Za-z])(?! )", lambda _: f"\\{R}", string)
-        string = re.sub(fr"{C}(?= )", lambda _: f"\\{R}\\", string)
+        string = re.sub(fr"{C}(?=[A-Za-z])", lambda R=R: Rf"\{R} ", string)
+        string = re.sub(fr"{C}(?![A-Za-z])(?! )", lambda R=R: Rf"\{R}", string)
+        string = re.sub(fr"{C}(?= )", lambda R=R: f"\\{R}\\", string)
     for c in "#", "$", "%", "&", "_", "{", "}":
-        string = string.replace(c, f"\\{c}")
+        string = string.replace(c, Rf"\{c}")
     for q, w in (
         ("\xa0", "~"), ("‐", "-"), ("–", "--"), ("—", "---"), ("‘", "`"),
-        ("’", "'"), ("``", "“"), ("''", "”"), ("\u202f", "\\,"),
-        ("−", "\\(-\\)")
+        ("’", "'"), ("``", "“"), ("''", "”"), ("\u202f", R"\,"),
+        ("−", R"\(-\)")
     ):
         string = string.replace(q, w)
     return string
@@ -1233,9 +1230,9 @@ if __name__ == "__main__":
                             styles = "".join(styles)
                     else:
                         styles = "/gabel/styles"
-                    
+
                     F: list[str] = [
-                        f"{head()}"
+                        (f"{head()}"
 
                         f"{"<body>" if form == "X" else ""}"
 
@@ -1244,7 +1241,7 @@ if __name__ == "__main__":
 
                         f"<details id{attr("L")}>"
                         f"<summary>{get_l(ddict["string"]["language_list"])}</summary>"
-                        "<ul>"
+                        "<ul>")
                     ]
                     for l in sorted(data[i]["langs"]):
                         l: Lang = Lang.get(l)
