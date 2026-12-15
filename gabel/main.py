@@ -1164,8 +1164,6 @@ def to_sentence_case(string: str, flang: Lang | None = None) -> str:
 #                raise SystemExit("String not normalized in NFC")
 
 
-data: dict = {}
-
 item_files: list[Path] = [
     path
     for path in Path(INDEX).rglob("data.json")
@@ -1180,6 +1178,8 @@ for dictionary in (
 ):
     with open(Path(DICTS)/f"{dictionary}.json", "r", encoding="utf-8") as f:
         ddict[dictionary] = json.load(f, parse_float=Decimal)
+
+data: dict = {}
 
 for item_file in item_files:
     with open(item_file, "r", encoding="utf-8") as f:
