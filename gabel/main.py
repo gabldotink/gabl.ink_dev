@@ -1207,10 +1207,7 @@ if __name__ == "__main__":
 
             for form in "H", "X":
                 if form in {"H", "X"}:
-                    F: list[str] = []
-
                     # TODO: I don’t think this always works
-
                     styles: str | list[str]
                     if data.get("config", {}).get("config", {}).get("relative_paths") is True:
                         if i == "":
