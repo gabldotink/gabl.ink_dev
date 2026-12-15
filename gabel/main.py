@@ -563,7 +563,7 @@ def get_l(key, fform: Format | None = None, flang: Lang | str | None = None, far
     else:
         flang = Lang.get(flang)
 
-    options: list[str] = [f"{flang}", flang.l, "mul", "zxx", "z"]
+    options: list[str] = [f"{flang}", flang.l, f"mul-{flang.s}", "mul", "zxx", "z"]
 
     if fform not in FORMATS:
         raise ValueError("Invalid format given")
