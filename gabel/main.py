@@ -287,8 +287,7 @@ class Lang:
         if s:
             i = False
         else:
-            s = ddict["lang"][l]["script"].capitalize()
-
+            s = ddict["lang"][l]["script"]
         return cls(l, i, s, t, v, x)
 
     @staticmethod
