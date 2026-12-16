@@ -1219,6 +1219,32 @@ def to_sentence_case(string: str, flang: Lang | None = None) -> str:
         return f"{string[:1].upper()}{string[1:]}"
 
 
+def translit(string: str, slang: Lang | str, flang: Lang | None = None) -> str:
+    if flang is None:
+        flang = lang
+    else:
+        flang = Lang.get(flang)
+
+    slang = Lang.get(slang)
+
+    if (
+        slang.s == flang.s
+        or slang.s in {"Bopo", "Hani", "Hans", "Hant"}
+        and flang.s == "Hanb"
+        or slang.s in {"Hans", "Hant"}
+        and flang.s == "Hani"
+        or slang.s in {"Hant", "Latn"}
+        and flang.s == "Hntl"
+        or slang.s in {"Hira", "Kana"}
+        and flang.s == "Hrkt"
+        or slang.s in {"Hani", "Hira", "Hrkt", "Kana"}
+        and flang.s == "Jpan"
+        or slang.s in {"Hang", "Hani"}
+        and flang.s == "Kore"
+    ):
+        return string
+
+
 # def validate_data()->None:
 #    for key in data:
 #        if not unicodedata.is_normalized("NFC",key):
