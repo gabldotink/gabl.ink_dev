@@ -82,49 +82,6 @@ class Date:
     ) -> "Date":
         return cls(y, m, d, h, n, s, f, z)
 
-    @staticmethod
-    def get(dt: "dict | Date") -> "Date":
-        if isinstance(dt, Date):
-            return dt
-        elif not isinstance(dt, dict) or not dt:
-            raise ValueError("Invalid datetime object")
-
-        return Date.make(dt)
-
-        # dtdata: dict = {}
-
-        # dstr: str
-        # tstr: str
-
-        # if "T" in dt:
-        #    dstr=dt.split("T")[0]
-        #    tstr=dt.split("T")[1]
-        # elif ":" not in dt:
-        #    dstr=dt
-        # elif ":" in dt:
-        #    tstr=dt
-
-        # if dstr:
-        #    if dstr.startswith("-"):
-        #        dtdata["y"] = -int(dt.split("-")[1])
-        #    elif len(dt.split("-")[0]) >= 4:
-        #        dtdata["y"] = int(dt.split("-")[0])
-        #    else:
-        #        raise ValueError("missing year")
-        #    if len(dt.split("-")[1]) == 2:
-        #        dtdata["m"] = int(dt.split("-")[1])
-        #    if dtdata["m"] and len(dt.split("-")[2]) == 2:
-        #        dtdata["d"] = int(dt.split("-")[2])
-
-        # if
-
-        # if dstr:
-        #    dtdata["y"] = int(dstr[:-6])
-        #    dtdata["m"] = int(dstr[-5:-5+2])
-        #    dtdata["d"] = int(dstr[-2:])
-
-        # if tstr:
-
     def say(d: "Date", flang: "Lang | str | None" = None) -> str:
         """Returns word form of date in HTML format."""
         if flang is None:
@@ -454,54 +411,6 @@ def attr(string: str, fform: HtmlFormat | None = None) -> str:
         return f"={quote_char}{string}{quote_char}"
     else:
         return f"={string}"
-
-
-#                                   # Major, minor, plain
-# def cite(string: str, work: Literal["M", "m", "p"] | None = #None, attrs: list[str] | None = None, fform: Format | None = #None, flang: Lang | str | None = None) -> str:
-#    if fform is None:
-#        fform = form
-#    if flang is None:
-#        flang = lang
-#    else:
-#        flang = Lang.get(flang)
-#
-#    if not work:
-#        work = "p"
-#
-#    if work not in {"M", "m", "p"}:
-#        raise ValueError("Invalid work type given")
-#
-#    r: list[str] = []
-#
-#    if work == "p":
-#        if fform in {"H", "X"}:
-#            return f"<cite>{string}</cite>"
-#        else:
-#            return string
-#    elif work == "M":
-#        if flang.l in {"en", "fr"}:
-#            if fform in {"H", "X"}:
-#                r.append(f"<cite class{attr("i")}")
-#                if attrs and "".join(attrs):
-#                    r.append(" ".join(attrs))
-#                r.append(f">{string}</cite>")
-#            elif fform in {"T", "L"}:
-#                return italic(string, attrs, fform)
-#        if fform == "t":
-#            if flang.l == "en":
-#                return f"“{string}”"
-#            elif flang.l == "fr":
-#                return f"«\u202f{string}\u202f»"
-#    elif work == "m":
-#        if flang.l == "en":
-#            if flang.r == "US":
-#                r.append("“")
-#            elif flang.r == "GB":
-#                r.append("‘")
-#            if fform in {"H", "X"}:
-#
-#
-#    return "".join(r)
 
 
 def close(tag: str | None = None, fform: HtmlFormat | None = None):
@@ -1030,58 +939,12 @@ def make_nav_button(
     return "".join(r)
 
 
-# def make_share_link(name: str) -> str:
-#    r: list[str] = [f"<li id=share_link_{name}>"]
-#    r.append("<a href")
-#
-#    query: dict = {}
-#    for key in "title", "url", "text", "hashtag":
-#        if ddict["share"][name].get(key, {}).get("key"):
-#            pass
-#
-#    r.append(ddict["share"][name]["base"])
-
-
 def resolve_i(to_resolve: str) -> str:
     t: Path = Path(to_resolve)
     if re.fullmatch(r"^\.\.?(/?|/.*)$", to_resolve):
         return t.resolve(strict=True).relative_to(INDEX).as_posix()
     else:
         return Path(INDEX, t).resolve(strict=True).as_posix()
-
-
-# def ruby(*args, string: str, attrs: list[str] | None = None, fform: Format | None = None, flang: Lang | str | None = None) -> str:
-#    if fform is None:
-#        fform = form
-#    if flang is None:
-#        flang = lang
-#    else:
-#        flang = Lang.get(flang)
-#
-#    r: list[str] = []
-#
-#    if fform in {"H", "X"}:
-#        r.append("<ruby")
-#        if attrs and "".join(attrs):
-#            a: str
-#            for a in attrs:
-#                r.append(f" {a}")
-#        r.append(">")
-#
-#    for arg in args:
-#        if isinstance(arg, str):
-#            r.append(arg)
-#        elif isinstance(arg,
-#
-#    if flang.s in {"Bopo", "Hanb", "Hani", "Hans", "Hant", #"Hira", "Jpan", "Kana"}:
-#        open = "（"
-#        close = "）"
-#    else:
-#        open = "("
-#        close = ")"
-#
-#    if fform in {"H", "X"}:
-#        r.append("</ruby>")
 
 
 US_SPELLERS: set[LiteralString] = {"FM", "LR", "MH", "PH", "PW", "US"}
@@ -1243,16 +1106,6 @@ def translit(string: str, slang: Lang | str, flang: Lang | None = None) -> str:
         and flang.s == "Kore"
     ):
         return string
-
-
-# def validate_data()->None:
-#    for key in data:
-#        if not unicodedata.is_normalized("NFC",key):
-#            raise SystemExit("Key name not normalized in NFC")
-#    for value in data.values():
-#        if isinstance(value,str):
-#            if not unicodedata.is_normalized("NFC",value):
-#                raise SystemExit("String not normalized in NFC")
 
 
 item_files: list[Path] = [
@@ -1458,7 +1311,6 @@ if __name__ == "__main__":
 
                     for line in data[i]["transcript"]:
                         # TODO: Check encyclopedia item type
-                        # line_h_type=data[f"encyclopedia/{line["H"]}"]["type"]
                         F.append(f"<tr><th scope{attr('row')}>")
                         line_h_label: str = get_l(
                             data[f"encyclopedia/{line['H']}"]
