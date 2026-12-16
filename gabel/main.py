@@ -772,6 +772,29 @@ def italic(
         return Rf"{{\it {string}}}"
 
 
+def ja(
+    # Default
+    jpan: str,
+    # Kana
+    hrkt: str | None = None,
+    # Historical kana
+    hhrkt: str | None = None,
+    # Hiragana
+    hira: str | None = None,
+    # Historical hiragana
+    hhira: str | None = None,
+    # Katakana
+    kana: str | None = None,
+    # Historical katakana
+    hkana: str | None = None,
+    # Kanji
+    hani: str | None = None,
+    # Romaji (later)
+):
+    if jpan and not any([hrkt, hhrkt, hira, hhira, kana, hkana, hani]):
+        return jpan
+
+
 def lang_attr(
     tag: str | Lang, fform: HtmlFormat | None = None, flang: Lang | None = None
 ) -> str:
