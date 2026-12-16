@@ -7,9 +7,6 @@ name = "gabel"
 description = "Gabel, the static site generator for gabl.ink."
 version = "0"
 requires-python = ">=3.12"
-dependencies = [
-  "langcodes"
-]
 authors=[
   {name = "Gabriel “gabldotink”", email = "gabl@gabl.ink"}
 ]
@@ -31,3 +28,6 @@ classifiers = [
 [project.urls]
 Repository = "https://github.com/gabldotink/gabl.ink_dev"
 Issues = "https://github.com/gabldotink/gabl.ink_dev/issues"
+
+[tool.ruff.format]
+nested-string-quote-style = "preferred"
