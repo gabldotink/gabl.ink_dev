@@ -790,8 +790,9 @@ def ja(
     # Kanji
     hani: str | None = None,
     # Romaji (later)
+    ruby: bool | int | str = True,
 ):
-    if jpan and not any([hrkt, hhrkt, hira, hhira, kana, hkana, hani]):
+    if jpan and (not any([hrkt, hhrkt, hira, hhira, kana, hkana, hani]) or not ruby):
         return jpan
 
 
