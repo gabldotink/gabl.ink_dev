@@ -144,3 +144,78 @@ class Date:
 #        if isinstance(value,str):
 #            if not unicodedata.is_normalized("NFC",value):
 #                raise SystemExit("String not normalized in NFC")
+
+#JA_SPLIT: re.Pattern = re.compile(r" (?! )|%(?!%)")
+#JA_SYNTAX: re.Pattern = re.compile(r" (?! )|%(?!%)|-(?!-)|\.(?!\.)|\^(?!\^)")
+
+
+#def ja(
+#    # Default
+#    jpan: str,
+#    # Kana
+#    hrkt: str | None = None,
+#    # Hiragana
+#    hira: str | None = None,
+#    # Katakana
+#    kana: str | None = None,
+#    ruby: bool | int | str = True,
+#    fform: Format | None = None,
+#    flang: Lang | str | None = None,
+#):
+#    if fform is None:
+#        fform = form
+#    if flang is None:
+#        flang = lang
+#    else:
+#        flang = Lang.get(flang)
+#
+#    for k in hrkt, hira, kana:
+#        if k and k == jpan:
+#            warnings.warn(f"{k} is equal to jpan")
+#
+#    for k in hira, kana:
+#        if k and k == hrkt:
+#            warnings.warn(f"{k} is equal to hrkt")
+#
+#    if not hrkt and hira:
+#        hrkt = hira
+#    elif not hrkt and kana:
+#        hrkt = kana
+#
+#    if not jpan:
+#        raise TypeError("Missing jpan")
+#
+#    if not hrkt or not ruby:
+#        return jpan
+#
+#    r: str | list[str]
+#
+#    if flang.s == "Hrkt":
+#        r = JA_SYNTAX.sub("", hrkt)
+#        return
+#        return JA_SYNTAX.sub("", hrkt)
+#    elif hira and flang.s == "Hira":
+#        return JA_SYNTAX.sub("", hira)
+#    elif kana and flang.s == "Kana":
+#        return JA_SYNTAX.sub("", kana)
+#
+#    rubies: list[tuple[str, str]] = list(zip(JA_SPLIT.split(jpan), JA_SPLIT.split(hrkt), strict=True))
+#
+#    r = []
+#
+#    a: tuple[str, str]
+#    in_ruby: bool = False
+#
+#    for a in rubies:
+#        if a[0] != a[1]:
+#            r.append("<ruby>")
+#            in_ruby = True
+#        elif in_ruby:
+#            r.append("</ruby>")
+#            in_ruby = False
+#        r.append(a[0])
+#        if in_ruby:
+#            if fform in {"H", "X"}:
+#                r.append(f"<rt>{a[1]}")
+#
+#    return "".join(r)

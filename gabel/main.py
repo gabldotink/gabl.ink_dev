@@ -7,6 +7,7 @@
 import json
 import re
 import sys
+import warnings
 from decimal import Decimal
 from pathlib import Path
 from typing import Literal, LiteralString
@@ -770,30 +771,6 @@ def italic(
         return Rf"\textit{{{string}}}"
     elif fform == "T":
         return Rf"{{\it {string}}}"
-
-
-def ja(
-    # Default
-    jpan: str,
-    # Kana
-    hrkt: str | None = None,
-    # Historical kana
-    hhrkt: str | None = None,
-    # Hiragana
-    hira: str | None = None,
-    # Historical hiragana
-    hhira: str | None = None,
-    # Katakana
-    kana: str | None = None,
-    # Historical katakana
-    hkana: str | None = None,
-    # Kanji
-    hani: str | None = None,
-    # Romaji (later)
-    ruby: bool | int | str = True,
-):
-    if jpan and (not any([hrkt, hhrkt, hira, hhira, kana, hkana, hani]) or not ruby):
-        return jpan
 
 
 def lang_attr(
