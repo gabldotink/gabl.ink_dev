@@ -857,25 +857,26 @@ def ja(
     a: tuple[str, str]
     in_ruby: bool = False
 
-    # TODO: rp
     for a in rubies:
         if fform in {"H", "X"}:
             if a[0] != a[1]:
                 if not in_ruby:
                     if gikun:
-                        r.append(f"<ruby class{attr("g",fform=fform)}>")
+                        r.append(f"<ruby class{attr("g", fform=fform)}>")
                     else:
                         r.append("<ruby>")
                     in_ruby = True
                 else:
-                    r.append("</rt>")
+                    r.append(f"</rp>")
             elif in_ruby:
-                r.append("</ruby>")
+                r.append(f"{close("rp", fform=fform)}</ruby>")
                 in_ruby = False
             r.append(a[0])
             if in_ruby:
                 if fform in {"H", "X"}:
-                    r.append(f"<rt>{a[1]}")
+                    r.append(
+                        f"<rp>（{close("rp", fform=fform)}<rt>{a[1]}{close("rt", fform=fform)}<rp>）"
+                    )
         elif fform == "t":
             r.append(a[0])
             if a[0] != a[1] and gikun:
