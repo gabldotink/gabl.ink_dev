@@ -48,13 +48,7 @@
         "t": "Francio"
       },
       "ja": {
-        "t": "フランス"
-      },
-      "ja-Kana": {
-        "e": "ja"
-      },
-      "ja-Hrkt": {
-        "e": "ja"
+        "tf": "{ja(kana=\"^フランス\")}"
       },
       "ja-Latn": {
         "t": "Furansu"
@@ -115,13 +109,7 @@
         "t": "Kanado"
       },
       "ja": {
-        "t": "カナダ"
-      },
-      "ja-Kana": {
-        "e": "ja"
-      },
-      "ja-Hrkt": {
-        "e": "ja"
+        "tf": "{ja(kana=\"^カナダ\")}"
       },
       "ja-Latn": {
         "t": "Kanada"
@@ -151,13 +139,7 @@
         "e": "pt"
       },
       "ja": {
-        "t": "ポルトガル"
-      },
-      "ja-Kana": {
-        "e": "ja"
-      },
-      "ja-Hrkt": {
-        "e": "ja"
+        "tf": "{ja(kana=\"^ポルトガル\")}"
       },
       "ja-Latn": {
         "t": "Porutogaru"
@@ -218,13 +200,7 @@
         "t": "中國"
       },
       "ja": {
-        "e": "zh"
-      },
-      "ja-Hira": {
-        "t": "ちゅ​うごく"
-      },
-      "ja-Hrkt": {
-        "e": "ja-Hira"
+        "tf": "{ja(\"中%国\",hira=\"^ちゅう%ごく\")}"
       },
       "ja-Latn": {
         "t": "Chūgoku"
@@ -249,13 +225,7 @@
         "t": "日本"
       },
       "ja": {
-        "e": "zh"
-      },
-      "ja-Hira": {
-        "t": "にほん"
-      },
-      "ja-Hrkt": {
-        "e": "ja-Hira"
+        "tf": "{ja(\"日%本\",hira=\"^に%ほん\")}"
       },
       "ja-Latn": {
         "t": "Nihon"
@@ -294,13 +264,7 @@
         "e": "pt"
       },
       "ja": {
-        "t": "ブラジル"
-      },
-      "ja-Kana": {
-        "e": "ja"
-      },
-      "ja-Hrkt": {
-        "e": "ja"
+        "tf": "{ja(kana=\"^ブラジル\")}"
       },
       "ja-Latn": {
         "t": "Burajiru"

@@ -27,6 +27,7 @@ ins {
   line-height: 1ex;
 }
 
+/* bold */
 .b {
   font-weight: bolder;
 }
@@ -40,18 +41,24 @@ ins {
   line-height: 1ex;
 }
 
+/* .g for gikun */
+
+/* italic */
 .i {
   font-style: italic;
 }
 
+/* roman */
 .r {
   font-style: normal;
 }
 
+/* strikethrough */
 .s {
   text-decoration: line-through;
 }
 
+/* underline */
 .u {
   text-decoration: underline;
 }

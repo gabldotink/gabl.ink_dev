@@ -773,6 +773,120 @@ def italic(
         return Rf"{{\it {string}}}"
 
 
+JA_SPLIT: re.Pattern = re.compile(r"[ %]")
+JA_SYNTAX: re.Pattern = re.compile(r"[ %.^-]")
+JA_NO_SPLIT: re.Pattern = re.compile(r"[.^-]")
+
+
+def ja(
+    # Default
+    jpan: str | None = None,
+    # Kana
+    hrkt: str | None = None,
+    # Hiragana
+    hira: str | None = None,
+    # Katakana
+    kana: str | None = None,
+    gikun: bool = False,
+    fform: Format | None = None,
+    flang: Lang | str | None = None,
+):
+    if fform is None:
+        fform = form
+    if flang is None:
+        flang = lang
+    else:
+        flang = Lang.get(flang)
+
+    for k in hrkt, hira, kana:
+        if k and k == jpan:
+            warnings.warn(f"{k} is equal to jpan")
+
+    for k in hira, kana:
+        if k and k == hrkt:
+            warnings.warn(f"{k} is equal to hrkt")
+
+    if not hrkt and hira:
+        hrkt = hira
+    elif not hrkt and kana:
+        hrkt = kana
+
+    if not jpan:
+        if hrkt:
+            jpan = hrkt
+        else:
+            raise TypeError("Missing jpan")
+
+    if flang.s in {"Hani", "Hira", "Hrkt", "Jpan", "Kana"}:
+        if jpan:
+            jpan = JA_NO_SPLIT.sub("", jpan)
+        if hrkt:
+            hrkt = JA_NO_SPLIT.sub("", hrkt)
+        if hira:
+            hira = JA_NO_SPLIT.sub("", hira)
+        if kana:
+            kana = JA_NO_SPLIT.sub("", kana)
+
+    if not hrkt:
+        return jpan
+
+    r: str | list[str]
+
+    if flang.s == "Hrkt":
+        return JA_SYNTAX.sub("", hrkt)
+    elif hira and flang.s == "Hira":
+        return JA_SYNTAX.sub("", hira)
+    elif kana and flang.s == "Kana":
+        return JA_SYNTAX.sub("", kana)
+    elif (
+        flang.s == "Hira"
+        and not hira
+        or flang.s == "Hrkt"
+        and not hrkt
+        or flang.s == "Kana"
+        and not kana
+    ):
+        raise ValueError("No suitable kana specified")
+
+    rubies: list[tuple[str, str]] = list(
+        zip(JA_SPLIT.split(jpan), JA_SPLIT.split(hrkt), strict=True)
+    )
+
+    r = []
+
+    a: tuple[str, str]
+    in_ruby: bool = False
+
+    # TODO: rp
+    for a in rubies:
+        if fform in {"H", "X"}:
+            if a[0] != a[1]:
+                if not in_ruby:
+                    if gikun:
+                        r.append(f"<ruby class{attr("g",fform=fform)}>")
+                    else:
+                        r.append("<ruby>")
+                    in_ruby = True
+                else:
+                    r.append("</rt>")
+            elif in_ruby:
+                r.append("</ruby>")
+                in_ruby = False
+            r.append(a[0])
+            if in_ruby:
+                if fform in {"H", "X"}:
+                    r.append(f"<rt>{a[1]}")
+        elif fform == "t":
+            r.append(a[0])
+            if a[0] != a[1] and gikun:
+                r.append(f"（{a[1]}）")
+
+    if in_ruby:
+        r.append("</ruby>")
+
+    return "".join(r)
+
+
 def lang_attr(
     tag: str | Lang, fform: HtmlFormat | None = None, flang: Lang | None = None
 ) -> str:

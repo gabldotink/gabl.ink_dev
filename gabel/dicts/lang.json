@@ -14,13 +14,7 @@
         "t": "la angla"
       },
       "ja": {
-        "t": "英語"
-      },
-      "ja-Hira": {
-        "t": "えいご"
-      },
-      "ja-Hrkt": {
-        "e": "ja-Hira"
+        "tf": "{ja(\"英%語\",hira=\"^えい%ご\")}"
       },
       "ja-Latn": {
         "t": "Eigo"
@@ -43,10 +37,7 @@
         "t": "la franco"
       },
       "ja": {
-        "t": "フランス語"
-      },
-      "ja-Hrkt": {
-        "t": "フランスご"
+        "tf": "{ja(\"フランス%語\",\"^フランス%ご\")}"
       },
       "ja-Latn": {
         "t": "Furansugo"
@@ -69,10 +60,7 @@
         "t": "la hispana"
       },
       "ja": {
-        "t": "スペイン語"
-      },
-      "ja-Hrkt": {
-        "t": "スペインご"
+        "tf": "{ja(\"スペイン%語\",\"^スペイン%ご\")}"
       },
       "ja-Latn": {
         "t": "Supeingo"
@@ -95,10 +83,7 @@
         "t": "portugués"
       },
       "ja": {
-        "t": "ポルトガル語"
-      },
-      "ja-Hrkt": {
-        "t": "ポルトガルご"
+        "tf": "{ja(\"ポルトガル語\",\"^ポルトガル%ご\")}"
       },
       "ja-Latn": {
         "t": "Porutogarugo"
@@ -121,13 +106,7 @@
         "t": "Tokipono"
       },
       "ja": {
-        "t": "トキポナ"
-      },
-      "ja-Kana": {
-        "e": "ja"
-      },
-      "ja-Hrkt": {
-        "e": "ja"
+        "tf": "{ja(kana=\"^トキポナ\")}"
       },
       "ja-Latn": {
         "t": "Tokipona"
@@ -158,13 +137,7 @@
   "ja": {
     "name": {
       "ja": {
-        "t": "日本語"
-      },
-      "ja-Hira": {
-        "t": "にほんご"
-      },
-      "ja-Hrkt": {
-        "e": "ja-Hira"
+        "tf": "{ja(\"日%本%語\",hira=\"^に%ほん%ご\")}"
       },
       "ja-Latn": {
         "t": "Nihongo"
@@ -196,13 +169,7 @@
         "t": "Zhōngwén"
       },
       "ja": {
-        "t": "中国語"
-      },
-      "ja-Hira": {
-        "t": "ちゅうごくご"
-      },
-      "ja-Hrkt": {
-        "e": "ja-Hira"
+        "tf": "{ja(\"中%国%語\",hira=\"^ちゅう%ごく%ご\")}"
       },
       "ja-Latn": {
         "t": "Chūgokugo"
@@ -254,13 +221,7 @@
         "t": "espéranto"
       },
       "ja": {
-        "t": "エスペラント"
-      },
-      "ja-Kana": {
-        "e": "ja"
-      },
-      "ja-Hrkt": {
-        "e": "ja"
+        "tf": "{ja(kana=\"^エスペラント\")}"
       },
       "ja-Latn": {
         "t": "Esuperanto"
