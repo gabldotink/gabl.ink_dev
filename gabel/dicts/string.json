@@ -191,16 +191,7 @@
       "t": "年"
     },
     "ja": {
-      "e": "zh"
-    },
-    "ja-Hani": {
-      "e": "zh"
-    },
-    "ja-Hira": {
-      "t": "ねん"
-    },
-    "ja-Hrkt": {
-      "e": "ja-Hira"
+      "tf": "{ja(\"年\",hira=\"-ねん\")}"
     },
     "ja-Latn": {
       "t": "‐nen "
@@ -217,16 +208,7 @@
       "t": "月"
     },
     "ja": {
-      "e": "zh"
-    },
-    "ja-Hani": {
-      "e": "zh"
-    },
-    "ja-Hira": {
-      "t": "がつ"
-    },
-    "ja-Hrkt": {
-      "e": "ja-Hira"
+      "tf": "{ja(\"月\",hira=\"-がつ\")}"
     },
     "ja-Latn": {
       "t": "‐gatsu "
@@ -243,13 +225,7 @@
       "t": "日"
     },
     "ja": {
-      "e": "zh"
-    },
-    "ja-Hira": {
-      "t": "にち"
-    },
-    "ja-Hrkt": {
-      "e": "ja-Hira"
+      "tf": "{ja(\"年\",hira=\"-にち\")}"
     },
     "ja-Latn": {
       "t": "‐nichi"
@@ -269,13 +245,7 @@
       "t": "纪元前"
     },
     "ja": {
-      "e": "zh-Hant"
-    },
-    "ja-Hira": {
-      "t": "きげんぜん"
-    },
-    "ja-Hrkt": {
-      "e": "ja-Hira"
+      "tf": "{ja(\"纪%元%前\",hira=\"き%げん%ぜん\")}"
     },
     "ja-Latn": {
       "t": "kigenzen"
