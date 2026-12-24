@@ -203,8 +203,7 @@
       "e": "ja-Hira"
     },
     "ja-Latn": {
-      "t": "‑nen ",
-      "L": "\\mbox{-nen} "
+      "t": "‐nen "
     },
     "ko": {
       "t": "년\u00a0"
@@ -230,8 +229,7 @@
       "e": "ja-Hira"
     },
     "ja-Latn": {
-      "t": "‑gatsu ",
-      "L": "\\mbox{-gatsu} "
+      "t": "‐gatsu "
     },
     "ko": {
       "t": "월\u00a0"
@@ -254,8 +252,7 @@
       "e": "ja-Hira"
     },
     "ja-Latn": {
-      "t": "‑nichi",
-      "L": "\\mbox{-nichi}"
+      "t": "‐nichi"
     },
     "ko": {
       "t": "일"
