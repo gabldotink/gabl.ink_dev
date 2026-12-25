@@ -52,6 +52,9 @@
         },
         "fr": {
           "t": "De M.\u00a0Mahan\u202f?"
+        },
+        "ja": {
+          "tf": "{ja(\"メイアン%先%生 から？\",\"メイアン%-せん%せい から？\")}"
         }
       }
     },
@@ -89,7 +92,10 @@
       "H": "jrco_beta/joerunner",
       "d": {
         "en": {
-          "H": "(<i>weirded out</i>) Yeah, they\u2060—<em>what</em>?"
+          "H": "(<i>bewildered</i>) Yeah, they\u2060—<em>what</em>?"
+        },
+        "fr": {
+          "H": "(<i>désorienté</i>) Ouais, ils\u2026—<em>quoi</em>\u202f?"
         }
       }
     }

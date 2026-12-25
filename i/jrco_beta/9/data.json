@@ -17,6 +17,9 @@
     },
     "mul": {
       "e": "en"
+    },
+    "ja": {
+      "t": "ハリー"
     }
   },
   "description": {
@@ -44,8 +47,8 @@
           "Hf": "<span class=\"m u\">brightful</span> On the move!<br{close()}<span class=\"m u\">brightful</span> Uh-oh!<br{close()}<span class=\"m u\">sharkles5</span> stop spamming defaults<br{close()}<span class=\"m u\">brightful</span> I{\"'\"}m using tilt controls!"
         },
         "fr": {
-          "comment": "The no-break spaces (instead of narrow no-break spaces) are intentional, to represent text in a video game. The omitted diacritics are how sans_des_requin5 types quickly.",
-          "Hf": "<span class=\"m u\">plein_de_brillant</span> En mouvement\u00a0!<br{close()}<span class=\"m u\">plein_de_brillant</span> Oups\u00a0!<br{close()}<span class=\"m u\">sans_des_requin5</span> arrete de spammer ca<br{close()}<span class=\"m u\">plein_de_brillant</span> Je joue avec le gyroscope\u00a0!"
+          "comment": "The no-break spaces (instead of narrow no-break spaces) are intentional, to represent text in a video game. The omitted diacritics are how sansdesrequin5 types quickly.",
+          "Hf": "<span class=\"m u\">pleindebrillant</span> En mouvement\u00a0!<br{close()}<span class=\"m u\">pleindebrillant</span> Oups\u00a0!<br{close()}<span class=\"m u\">sansdesrequin5</span> arrete de spammer ca<br{close()}<span class=\"m u\">pleindebrillant</span> Je joue avec le gyroscope\u00a0!"
         }
       }
     },
@@ -243,7 +246,7 @@
           "Hf": "(<i>saluting</i>) Farewell, Captain <span class{attr(\"m\")}>tomatotoe07</span>. Farewell."
         },
         "fr": {
-          "Hf": "(<i>salué</i>) Au revoir, capitaine <span class{attr(\"m\")}>tomate_taxidermiste_07</span>. Au revoir.",
+          "Hf": "(<i>salué</i>) Au revoir, capitaine <span class{attr(\"m\")}>tomateorteil07</span>. Au revoir.",
           "comment": "I don’t really know what to do here mdrrrrrr"
         }
       }
@@ -271,12 +274,14 @@
         {
           "p": {
             "en": {
+              "t": "Alas, poor tomatotoe07.",
               "Hf": "Alas, poor <span class{attr(\"m\")}>tomatotoe07</span>.",
               "L": "Alas, poor \\texttt{tomatotoe07}."
             },
             "fr": {
-              "Hf": "Hélas\u202f! pauvre <span class{attr(\"m\")}>tomate_taxidermiste_07</span>.",
-              "L": "Hélas\\,! pauvre \\texttt{tomate_taxidermiste_07}."
+              "t": "Hélas\u202f! pauvre tomateorteil07.",
+              "Hf": "Hélas\u202f! pauvre <span class{attr(\"m\")}>tomateorteil07</span>.",
+              "L": "Hélas\\,! pauvre \\texttt{tomateorteil07}."
             }
           }
         },
